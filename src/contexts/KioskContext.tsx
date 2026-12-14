@@ -62,6 +62,29 @@ async function requestFullscreen() {
   }
 }
 
+// Verrouille le paysage (Android/Chrome, en plein écran). Non supporté sur iPhone/iPad Safari.
+async function lockLandscape() {
+  try {
+    const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+    await o?.lock?.("landscape");
+  } catch {
+    /* non supporté : KioskGuard affiche un message de rotation */
+  }
+}
+
+function unlockOrientation() {
+  try {
+    screen.orientation?.unlock?.();
+  } catch {
+    /* ignore */
+  }
+}
+
+async function enterLockedFullscreen() {
+  await requestFullscreen();
+  await lockLandscape();
+}
+
 async function leaveFullscreen() {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -89,12 +112,13 @@ export function KioskProvider({ children }: { children: React.ReactNode }) {
     writeStored(true);
     setActive(true);
     // Appelé depuis un clic : le plein écran est autorisé ici
-    void requestFullscreen();
+    void enterLockedFullscreen();
   }, []);
 
   const exit = useCallback(() => {
     writeStored(false);
     setActive(false);
+    unlockOrientation();
     void leaveFullscreen();
   }, []);
 
@@ -138,7 +162,7 @@ export function KioskProvider({ children }: { children: React.ReactNode }) {
 
     // Retour plein écran au prochain appui si l'appareil en est sorti
     const onPointerDown = () => {
-      if (!document.fullscreenElement) void requestFullscreen();
+      if (!document.fullscreenElement) void enterLockedFullscreen();
     };
 
     const prevent = (e: Event) => e.preventDefault();
