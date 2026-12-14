@@ -214,3 +214,18 @@
     min-width: 0;
   }
 }
+
+/* Mode kiosque verrouillé */
+html.kiosk-mode,
+html.kiosk-mode body {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+  touch-action: pan-x pan-y;
+}
+html.kiosk-mode input,
+html.kiosk-mode textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}

@@ -23,6 +23,8 @@ import FoyerSelector from "./pages/FoyerSelector";
 import FoyerNotFound from "./pages/FoyerNotFound";
 import FoyerSuspended from "./pages/FoyerSuspended";
 import BrandBadge from "./components/BrandBadge";
+import KioskGuard from "./components/KioskGuard";
+import { KioskProvider } from "./contexts/KioskContext";
 import SuperAdmin from "./pages/SuperAdmin";
 import Home from "./pages/Home";
 import Activites from "./pages/Activites";
@@ -42,6 +44,7 @@ function FoyerRoutes() {
   return (
     <>
       <BrandBadge />
+      <KioskGuard />
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/activites" component={ActivitesChoix} />
@@ -147,7 +150,9 @@ export default function App() {
       <ThemeProvider defaultTheme="dark">
         <TooltipProvider>
           <Toaster />
-          <RootRouter />
+          <KioskProvider>
+            <RootRouter />
+          </KioskProvider>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

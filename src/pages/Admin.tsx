@@ -10,6 +10,8 @@ import PhotoCircle from "@/components/PhotoCircle";
 import { useData } from "@/contexts/DataContext";
 import type { Activite, Evenement, TimelineMoment } from "@/contexts/DataContext";
 import { supabase } from "@/lib/supabase";
+import { useKiosk } from "@/contexts/KioskContext";
+import { Lock, Maximize } from "lucide-react";
 
 type AdminTab = "residents" | "educateurs" | "activites" | "evenements" | "agenda" | "menus" | "parametres";
 
@@ -1316,6 +1318,8 @@ interface VilleResult {
 
 function TabParametres() {
   const { data, updateNomFoyer, updateCodePin, updateVille, updateWidgets } = useData();
+  const { active: kioskActive, enter: enterKiosk, exit: exitKiosk } = useKiosk();
+  const [, navigateAdmin] = useLocation();
   const [nomFoyer, setNomFoyer] = useState(data.nomFoyer);
   const [pinActuel, setPinActuel] = useState("");
   const [pinNouveau, setPinNouveau] = useState("");
@@ -1402,6 +1406,34 @@ function TabParametres() {
       <h3 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600", margin: 0 }}>
         ⚙️ Paramètres du Foyer
       </h3>
+
+      {/* Mode kiosque verrouillé */}
+      <div style={cardStyle}>
+        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0, display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <Lock size={20} /> Mode kiosque verrouillé
+        </h4>
+        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.95rem", color: "oklch(0.85 0.02 240)", margin: 0, lineHeight: 1.5 }}>
+          Passe cet appareil en plein écran, garde l'écran allumé et bloque le clic droit, le zoom,
+          le bouton retour et les raccourcis clavier courants. Le bouton Administration disparaît.
+          Pour quitter : appuyer 5 fois rapidement dans le coin supérieur droit de l'écran, puis saisir le code PIN.
+        </p>
+        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "oklch(0.65 0.03 240)", margin: 0, lineHeight: 1.5 }}>
+          Le réglage est propre à cet appareil. Pour un verrouillage complet sous Windows,
+          lance aussi le navigateur en mode kiosque (voir le README).
+        </p>
+        {kioskActive ? (
+          <button onClick={exitKiosk} style={styles.btnDanger}>
+            Quitter le mode kiosque
+          </button>
+        ) : (
+          <button
+            onClick={() => { enterKiosk(); navigateAdmin("/"); }}
+            style={{ ...styles.btnPrimary, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}
+          >
+            <Maximize size={18} /> Activer le mode kiosque
+          </button>
+        )}
+      </div>
 
       {/* Nom du foyer */}
       <div style={cardStyle}>

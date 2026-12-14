@@ -14,6 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useData } from "@/contexts/DataContext";
 import CommunicationBar from "@/components/CommunicationBar";
 import KiosqueHeader from "@/components/KiosqueHeader";
+import { useKiosk } from "@/contexts/KioskContext";
 
 const NAV_BUTTONS = [
   {
@@ -98,6 +99,7 @@ function WidgetPastille({
 
 export default function Home() {
   const [, navigate] = useLocation();
+  const { active: kioskActive } = useKiosk();
   const [weather, setWeather] = useState<{ temp: string; condition: string } | null>(null);
   const { data } = useData();
   const [birthdays, setBirthdays] = useState<{ today: any[]; next: any | null }>({ today: [], next: null });
@@ -357,8 +359,8 @@ export default function Home() {
           </div>
         </main>
 
-        {/* Bouton Administration */}
-        <div
+        {/* Bouton Administration (masqué en mode kiosque) */}
+        {!kioskActive && <div
           style={{
             display: "flex",
             justifyContent: "center",
@@ -390,7 +392,7 @@ export default function Home() {
           >
             🔧 Administration
           </button>
-        </div>
+        </div>}
 
         <CommunicationBar />
       </div>
