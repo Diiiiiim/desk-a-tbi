@@ -8,6 +8,7 @@ import CommunicationBar from "@/components/CommunicationBar";
 import KiosqueHeader from "@/components/KiosqueHeader";
 
 import Ic from "@/components/Ic";
+import ClockDial from "@/components/ClockDial";
 export default function MenuChoix() {
   const [, navigate] = useLocation();
 
@@ -63,12 +64,12 @@ export default function MenuChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(46, 125, 50, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(46, 125, 50, 0.15)"; }}
           >
-            <div style={{ fontSize: "5rem" }}><Ic n="utensils" /></div>
+            <ClockDial icon="utensils" from={12} to={13} color="#81C784" />
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#81C784" }}>
               Midi
             </div>
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>
-              <Ic n="clock" /> 12h00
+              <Ic n="clock" /> 12h – 13h
             </div>
           </button>
 
@@ -97,12 +98,12 @@ export default function MenuChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(74, 20, 140, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(74, 20, 140, 0.15)"; }}
           >
-            <div style={{ fontSize: "5rem" }}><Ic n="moon" /></div>
+            <ClockDial icon="moon" from={18} to={19} color="#CE93D8" />
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#CE93D8" }}>
               Soir
             </div>
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>
-              <Ic n="clock" /> 19h00
+              <Ic n="clock" /> 18h – 19h
             </div>
           </button>
         </main>

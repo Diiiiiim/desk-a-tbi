@@ -37,7 +37,7 @@ export default function MenuPage({ type }: MenuPageProps) {
 
   const title = isMidi ? <><Ic n="utensils" /> Menu du midi</> : <><Ic n="moon" /> Menu du soir</>;
   const accentColor = isMidi ? "#2E7D32" : "#4A148C";
-  const horaire = isMidi ? "12h00" : "19h00";
+  const horaire = isMidi ? "12h – 13h" : "18h – 19h";
 
   const handleTextToSpeech = (text: string, key: string) => {
     if (playingKey === key) {
@@ -105,7 +105,7 @@ export default function MenuPage({ type }: MenuPageProps) {
               flexShrink: 0,
             }}
           >
-            <Ic n="clock" /> Repas à {horaire}
+            <Ic n="clock" /> Repas de {horaire}
           </div>
 
           {/* Grille des catégories */}
