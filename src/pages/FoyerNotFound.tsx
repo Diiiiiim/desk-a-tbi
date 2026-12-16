@@ -17,7 +17,7 @@ export default function FoyerNotFound({ slug }: FoyerNotFoundProps) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         gap: "1.5rem",
         padding: "2rem",
         textAlign: "center",
@@ -29,7 +29,7 @@ export default function FoyerNotFound({ slug }: FoyerNotFoundProps) {
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 800,
           fontSize: "1.8rem",
-          color: "#FFD600",
+          color: "var(--cffd600)",
           margin: 0,
         }}
       >
@@ -39,11 +39,11 @@ export default function FoyerNotFound({ slug }: FoyerNotFoundProps) {
         style={{
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 600,
-          color: "oklch(0.65 0.02 240)",
+          color: "var(--n65)",
           maxWidth: 480,
         }}
       >
-        Aucun foyer ne correspond à l'adresse « <strong style={{ color: "#fff" }}>/f/{slug}</strong> ».
+        Aucun foyer ne correspond à l'adresse « <strong style={{ color: "var(--text)" }}>/f/{slug}</strong> ».
         Vérifiez l'URL ou contactez votre administrateur.
       </p>
       <a

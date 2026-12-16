@@ -192,8 +192,8 @@ function TabEducateurs() {
               onClick={() => toggleEducateurPresence(e.id)}
               style={{
                 ...styles.btnSecondary,
-                background: e.presentAujourdhui ? "#2E7D32" : "oklch(0.22 0.04 240)",
-                border: `2px solid ${e.presentAujourdhui ? "#2E7D32" : "oklch(0.35 0.04 240)"}`,
+                background: e.presentAujourdhui ? "#2E7D32" : "var(--n22)",
+                border: `2px solid ${e.presentAujourdhui ? "#2E7D32" : "var(--n35)"}`,
                 marginLeft: "auto",
               }}
             >
@@ -305,7 +305,7 @@ function TabActivites() {
           {(["matin", "apres-midi", "journee"] as const).map(h => (
             <button
               key={h}
-              style={{ ...styles.btnSecondary, flex: h === "journee" ? "1 1 100%" : 1, background: horaire === h ? "#1565C0" : "oklch(0.22 0.04 240)", border: `2px solid ${horaire === h ? "#1565C0" : "oklch(0.35 0.04 240)"}` }}
+              style={{ ...styles.btnSecondary, flex: h === "journee" ? "1 1 100%" : 1, background: horaire === h ? "#1565C0" : "var(--n22)", border: `2px solid ${horaire === h ? "#1565C0" : "var(--n35)"}` }}
               onClick={() => setHoraire(h)}
             >
               {h === "matin" ? <><Ic n="clock" /> 10h–12h</> : h === "apres-midi" ? <><Ic n="clock" /> 14h–16h</> : <><Ic n="sun" /> Toute la journée</>}
@@ -318,13 +318,13 @@ function TabActivites() {
           <div style={styles.subLabel}>Fréquence</div>
           <div style={{ display: "flex", gap: "0.5rem" }}>
             <button
-              style={{ ...styles.btnSecondary, flex: 1, background: typeRecurrence === "ponctuelle" ? "#FFD600" : "oklch(0.22 0.04 240)", color: typeRecurrence === "ponctuelle" ? "#0D1B2A" : "#fff", border: `2px solid ${typeRecurrence === "ponctuelle" ? "#FFD600" : "oklch(0.35 0.04 240)"}` }}
+              style={{ ...styles.btnSecondary, flex: 1, background: typeRecurrence === "ponctuelle" ? "#FFD600" : "var(--n22)", color: typeRecurrence === "ponctuelle" ? "#0D1B2A" : "var(--text)", border: `2px solid ${typeRecurrence === "ponctuelle" ? "#FFD600" : "var(--n35)"}` }}
               onClick={() => setTypeRecurrence("ponctuelle")}
             >
               <Ic n="calendar" /> Date précise
             </button>
             <button
-              style={{ ...styles.btnSecondary, flex: 1, background: typeRecurrence === "recurrente" ? "#FFD600" : "oklch(0.22 0.04 240)", color: typeRecurrence === "recurrente" ? "#0D1B2A" : "#fff", border: `2px solid ${typeRecurrence === "recurrente" ? "#FFD600" : "oklch(0.35 0.04 240)"}` }}
+              style={{ ...styles.btnSecondary, flex: 1, background: typeRecurrence === "recurrente" ? "#FFD600" : "var(--n22)", color: typeRecurrence === "recurrente" ? "#0D1B2A" : "var(--text)", border: `2px solid ${typeRecurrence === "recurrente" ? "#FFD600" : "var(--n35)"}` }}
               onClick={() => setTypeRecurrence("recurrente")}
             >
               <Ic n="repeat" /> Récurrente
@@ -344,7 +344,7 @@ function TabActivites() {
               {JOURS_SEMAINE.map(j => (
                 <button
                   key={j}
-                  style={{ ...styles.chip, background: joursSemaine.includes(j) ? "#FFD600" : "oklch(0.22 0.04 240)", color: joursSemaine.includes(j) ? "#0D1B2A" : "#fff" }}
+                  style={{ ...styles.chip, background: joursSemaine.includes(j) ? "#FFD600" : "var(--n22)", color: joursSemaine.includes(j) ? "#0D1B2A" : "var(--text)" }}
                   onClick={() => toggleJour(j)}
                 >
                   {j.slice(0, 3).charAt(0).toUpperCase() + j.slice(1, 3)}
@@ -364,7 +364,7 @@ function TabActivites() {
             {data.residents.map(r => (
               <button
                 key={r.id}
-                style={{ ...styles.chip, background: residentIds.includes(r.id) ? "#FFD600" : "oklch(0.22 0.04 240)", color: residentIds.includes(r.id) ? "#0D1B2A" : "#fff" }}
+                style={{ ...styles.chip, background: residentIds.includes(r.id) ? "#FFD600" : "var(--n22)", color: residentIds.includes(r.id) ? "#0D1B2A" : "var(--text)" }}
                 onClick={() => setResidentIds(toggleId(residentIds, r.id))}
               >
                 {r.prenom}
@@ -379,7 +379,7 @@ function TabActivites() {
             {data.educateurs.map(e => (
               <button
                 key={e.id}
-                style={{ ...styles.chip, background: educateurIds.includes(e.id) ? "#E65100" : "oklch(0.22 0.04 240)", color: "#fff" }}
+                style={{ ...styles.chip, background: educateurIds.includes(e.id) ? "#E65100" : "var(--n22)", color: educateurIds.includes(e.id) ? "#fff" : "var(--text)" }}
                 onClick={() => setEducateurIds(toggleId(educateurIds, e.id))}
               >
                 {e.prenom}
@@ -399,9 +399,9 @@ function TabActivites() {
             {a.pictogramme && <img src={a.pictogramme} alt={a.nom} style={{ width: 56, height: 56, objectFit: "contain", borderRadius: "0.5rem", flexShrink: 0 }} />}
             <div style={{ flex: 1 }}>
               <div style={styles.listName}>
-                {a.nom} {!a.actif && <span style={{ fontSize: "0.75rem", color: "#FFB74D" }}>(désactivée)</span>}
+                {a.nom} {!a.actif && <span style={{ fontSize: "0.75rem", color: "var(--cffb74d)" }}>(désactivée)</span>}
               </div>
-              <div style={{ fontSize: "0.9rem", color: "oklch(0.65 0.02 240)" }}>
+              <div style={{ fontSize: "0.9rem", color: "var(--n65)" }}>
                 {a.horaire === "matin" ? <><Ic n="clock" /> 10h–12h</> : a.horaire === "apres-midi" ? <><Ic n="clock" /> 14h–16h</> : <><Ic n="sun" /> Toute la journée</>} ·{" "}
                 {a.typeRecurrence === "recurrente"
                   ? <><Ic n="repeat" /> {a.joursSemaine.map(j => j.slice(0, 3)).join(", ")}</>
@@ -410,7 +410,7 @@ function TabActivites() {
               </div>
             </div>
             <button
-              style={{ ...styles.btnSmall, background: a.actif ? "#4CAF50" : "oklch(0.35 0.04 240)" }}
+              style={{ ...styles.btnSmall, background: a.actif ? "#4CAF50" : "var(--n35)" }}
               onClick={() => updateActivite(a.id, { actif: !a.actif })}
               title={a.actif ? "Désactiver" : "Activer"}
             >
@@ -490,7 +490,7 @@ function TabEvenements() {
             {data.residents.map(r => (
               <button
                 key={r.id}
-                style={{ ...styles.chip, background: residentIds.includes(r.id) ? "#FFD600" : "oklch(0.22 0.04 240)", color: residentIds.includes(r.id) ? "#0D1B2A" : "#fff" }}
+                style={{ ...styles.chip, background: residentIds.includes(r.id) ? "#FFD600" : "var(--n22)", color: residentIds.includes(r.id) ? "#0D1B2A" : "var(--text)" }}
                 onClick={() => setResidentIds(toggleId(residentIds, r.id))}
               >
                 {r.prenom}
@@ -505,7 +505,7 @@ function TabEvenements() {
             {data.educateurs.map(e => (
               <button
                 key={e.id}
-                style={{ ...styles.chip, background: educateurIds.includes(e.id) ? "#E65100" : "oklch(0.22 0.04 240)", color: "#fff" }}
+                style={{ ...styles.chip, background: educateurIds.includes(e.id) ? "#E65100" : "var(--n22)", color: educateurIds.includes(e.id) ? "#fff" : "var(--text)" }}
                 onClick={() => setEducateurIds(toggleId(educateurIds, e.id))}
               >
                 {e.prenom}
@@ -525,7 +525,7 @@ function TabEvenements() {
             {e.photo && <img src={e.photo} alt={e.titre} style={{ width: 56, height: 56, objectFit: "cover", borderRadius: "0.5rem", flexShrink: 0 }} />}
             <div style={{ flex: 1 }}>
               <div style={styles.listName}>{e.titre}</div>
-              <div style={{ fontSize: "0.9rem", color: "oklch(0.65 0.02 240)" }}>
+              <div style={{ fontSize: "0.9rem", color: "var(--n65)" }}>
                 <Ic n="calendar" /> {e.date} · {e.residentIds.length} résident(s) · {e.educateurIds.length} éducateur(s)
               </div>
             </div>
@@ -605,7 +605,7 @@ function TabAgenda() {
             {data.residents.map(r => (
               <button
                 key={r.id}
-                style={{ ...styles.chip, background: residentId === r.id ? "#FFD600" : "oklch(0.22 0.04 240)", color: residentId === r.id ? "#0D1B2A" : "#fff" }}
+                style={{ ...styles.chip, background: residentId === r.id ? "#FFD600" : "var(--n22)", color: residentId === r.id ? "#0D1B2A" : "var(--text)" }}
                 onClick={() => setResidentId(r.id)}
               >
                 {r.prenom}
@@ -693,23 +693,23 @@ function TabAgenda() {
               )}
               <div style={{ flex: 1 }}>
                 <div style={styles.listName}>
-                  {ev.titre} — <span style={{ color: "#FFD600" }}>{resident?.prenom || "?"}</span>
+                  {ev.titre} — <span style={{ color: "var(--cffd600)" }}>{resident?.prenom || "?"}</span>
                   {" "}
                   <span
                     style={{
                       fontSize: "0.7rem",
                       fontWeight: 700,
                       color: ev.categorie === "evenement" ? "#4FC3F7" : "#CE93D8",
-                      background: ev.categorie === "evenement" ? "oklch(0.25 0.05 220)" : "oklch(0.25 0.05 300)",
+                      background: ev.categorie === "evenement" ? "var(--k25-5-220)" : "var(--k25-5-300)",
                       padding: "0.15rem 0.5rem",
                       borderRadius: "0.4rem",
                     }}
                   >
                     {ev.categorie === "evenement" ? <><Ic n="calendar" /> Événement</> : <><Ic n="music" /> Loisir</>}
                   </span>
-                  {ev.lienUrl && <span style={{ marginLeft: "0.5rem", fontSize: "0.8rem", color: "#4FC3F7" }}><Ic n="link" /> lien</span>}
+                  {ev.lienUrl && <span style={{ marginLeft: "0.5rem", fontSize: "0.8rem", color: "var(--c4fc3f7)" }}><Ic n="link" /> lien</span>}
                 </div>
-                <div style={{ fontSize: "0.9rem", color: "oklch(0.65 0.02 240)" }}>
+                <div style={{ fontSize: "0.9rem", color: "var(--n65)" }}>
                   {ev.categorie === "evenement" && ev.dateDebut && (
                     <><Ic n="calendar" /> {ev.dateDebut}{ev.dateFin && ev.dateFin !== ev.dateDebut ? ` → ${ev.dateFin}` : ""}{ev.description && " · "}</>
                   )}
@@ -765,7 +765,7 @@ function CategorySlot({
       {imageUrl ? (
         <img src={imageUrl} alt={label} style={{ width: "100%", height: 110, objectFit: "cover", borderRadius: "0.75rem" }} />
       ) : (
-        <div style={{ width: "100%", height: 110, borderRadius: "0.75rem", background: "oklch(0.20 0.04 240)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "2rem", color: "oklch(0.40 0.04 240)" }}>
+        <div style={{ width: "100%", height: 110, borderRadius: "0.75rem", background: "var(--n20)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "2rem", color: "var(--n40)" }}>
           {emoji}
         </div>
       )}
@@ -841,7 +841,7 @@ function TabMenus() {
 // ─── Composant vide ───────────────────────────────────────────────────────────
 function EmptyState({ text }: { text: string }) {
   return (
-    <div style={{ padding: "2rem", textAlign: "center", color: "oklch(0.55 0.02 240)", fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.1rem" }}>
+    <div style={{ padding: "2rem", textAlign: "center", color: "var(--n55)", fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.1rem" }}>
       {text}
     </div>
   );
@@ -849,8 +849,8 @@ function EmptyState({ text }: { text: string }) {
 
 // ─── Styles partagés ──────────────────────────────────────────────────────────
 const cardStyle: React.CSSProperties = {
-  background: "oklch(0.16 0.04 240)",
-  border: "2px solid oklch(0.30 0.04 240)",
+  background: "var(--n16)",
+  border: "2px solid var(--n30)",
   borderRadius: "1rem",
   padding: "1.5rem",
   display: "flex",
@@ -864,14 +864,14 @@ const styles = {
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 800,
     fontSize: "1.2rem",
-    color: "#FFD600",
+    color: "var(--cffd600)",
     margin: 0,
   } as React.CSSProperties,
   input: {
-    background: "oklch(0.22 0.04 240)",
-    border: "2px solid oklch(0.35 0.04 240)",
+    background: "var(--n22)",
+    border: "2px solid var(--n35)",
     borderRadius: "0.6rem",
-    color: "#fff",
+    color: "var(--text)",
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 600,
     fontSize: "1rem",
@@ -892,12 +892,12 @@ const styles = {
     width: "100%",
   } as React.CSSProperties,
   btnSecondary: {
-    background: "oklch(0.22 0.04 240)",
-    color: "#fff",
+    background: "var(--n22)",
+    color: "var(--text)",
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 700,
     fontSize: "0.95rem",
-    border: "2px solid oklch(0.35 0.04 240)",
+    border: "2px solid var(--n35)",
     borderRadius: "0.6rem",
     padding: "0.6rem 1rem",
     cursor: "pointer",
@@ -929,13 +929,13 @@ const styles = {
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 700,
     fontSize: "1.1rem",
-    color: "#fff",
+    color: "var(--text)",
   } as React.CSSProperties,
   subLabel: {
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 700,
     fontSize: "0.85rem",
-    color: "oklch(0.65 0.02 240)",
+    color: "var(--n65)",
     textTransform: "uppercase" as const,
     letterSpacing: "0.05em",
     marginBottom: "0.3rem",
@@ -990,8 +990,8 @@ function EmojiPicker({ value, onChange }: { value: string; onChange: (emoji: str
           width: 52,
           height: 52,
           fontSize: "1.6rem",
-          background: "oklch(0.22 0.04 240)",
-          border: "2px solid oklch(0.35 0.04 240)",
+          background: "var(--n22)",
+          border: "2px solid var(--n35)",
           borderRadius: "0.6rem",
           cursor: "pointer",
           display: "flex",
@@ -1014,8 +1014,8 @@ function EmojiPicker({ value, onChange }: { value: string; onChange: (emoji: str
               left: 0,
               marginTop: "0.4rem",
               zIndex: 100,
-              background: "oklch(0.18 0.04 240)",
-              border: "2px solid oklch(0.35 0.04 240)",
+              background: "var(--n18)",
+              border: "2px solid var(--n35)",
               borderRadius: "0.7rem",
               padding: "0.6rem",
               display: "grid",
@@ -1031,7 +1031,7 @@ function EmojiPicker({ value, onChange }: { value: string; onChange: (emoji: str
                 onClick={() => { onChange(e); setOpen(false); }}
                 style={{
                   fontSize: "1.4rem",
-                  background: e === value ? "oklch(0.32 0.06 95)" : "transparent",
+                  background: e === value ? "var(--k32-6-95)" : "transparent",
                   border: "none",
                   borderRadius: "0.4rem",
                   padding: "0.4rem",
@@ -1075,8 +1075,8 @@ function MomentIconPicker({
             alignItems: "center",
             justifyContent: "center",
             fontSize: usesPhoto ? undefined : "1.6rem",
-            background: "oklch(0.22 0.04 240)",
-            border: "2px solid oklch(0.35 0.04 240)",
+            background: "var(--n22)",
+            border: "2px solid var(--n35)",
             flexShrink: 0,
           }}
         >
@@ -1102,11 +1102,11 @@ function MomentIconPicker({
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 700,
           fontSize: "0.75rem",
-          color: "#90CAF9",
+          color: "var(--c90caf9)",
           textAlign: "center",
           cursor: "pointer",
-          background: "oklch(0.22 0.04 240)",
-          border: "2px solid oklch(0.35 0.04 240)",
+          background: "var(--n22)",
+          border: "2px solid var(--n35)",
           borderRadius: "0.5rem",
           padding: "0.4rem 0.6rem",
           display: "flex",
@@ -1116,12 +1116,12 @@ function MomentIconPicker({
           transition: "background 120ms ease-out, border-color 120ms ease-out",
         }}
         onMouseEnter={e => {
-          e.currentTarget.style.background = "oklch(0.28 0.05 220)";
+          e.currentTarget.style.background = "var(--k28-5-220)";
           e.currentTarget.style.borderColor = "#90CAF9";
         }}
         onMouseLeave={e => {
-          e.currentTarget.style.background = "oklch(0.22 0.04 240)";
-          e.currentTarget.style.borderColor = "oklch(0.35 0.04 240)";
+          e.currentTarget.style.background = "var(--n22)";
+          e.currentTarget.style.borderColor = "var(--n35)";
         }}
       >
         <Ic n="camera" /> {usesPhoto ? "Changer la photo" : "Utiliser une photo"}
@@ -1151,10 +1151,10 @@ function TimelineEditor() {
 
   return (
     <div style={{ ...cardStyle, maxWidth: 640 }}>
-      <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
+      <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", margin: 0 }}>
         <Ic n="clock" /> Ligne du temps de la journée
       </h4>
-      <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "oklch(0.60 0.02 240)", margin: 0 }}>
+      <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "var(--n60)", margin: 0 }}>
         Définissez les moments clés de la journée (lever, repas, activités...). Affichés sur le widget "Ma journée".
       </p>
 
@@ -1167,8 +1167,8 @@ function TimelineEditor() {
               display: "flex",
               flexDirection: "column",
               gap: "0.5rem",
-              background: "oklch(0.20 0.04 240)",
-              border: "1px solid oklch(0.32 0.04 240)",
+              background: "var(--n20)",
+              border: "1px solid var(--n32)",
               borderRadius: "0.6rem",
               padding: "0.6rem 0.7rem",
             }}
@@ -1204,7 +1204,7 @@ function TimelineEditor() {
         ))}
 
         {moments.length === 0 && (
-          <div style={{ fontFamily: "'Baloo 2', sans-serif", color: "oklch(0.55 0.02 240)", fontSize: "0.9rem" }}>
+          <div style={{ fontFamily: "'Baloo 2', sans-serif", color: "var(--n55)", fontSize: "0.9rem" }}>
             Aucun moment configuré pour le moment.
           </div>
         )}
@@ -1216,13 +1216,13 @@ function TimelineEditor() {
           display: "flex",
           flexDirection: "column",
           gap: "0.5rem",
-          background: "oklch(0.18 0.05 145)",
-          border: "1px solid oklch(0.35 0.08 145)",
+          background: "var(--k18-5-145)",
+          border: "1px solid var(--k35-8-145)",
           borderRadius: "0.6rem",
           padding: "0.7rem",
         }}
       >
-        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "#A5D6A7" }}>
+        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "var(--ca5d6a7)" }}>
           <Ic n="plus" /> Nouveau moment
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
@@ -1266,13 +1266,13 @@ function WidgetToggleRow({
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        background: "oklch(0.20 0.04 240)",
-        border: "1px solid oklch(0.32 0.04 240)",
+        background: "var(--n20)",
+        border: "1px solid var(--n32)",
         borderRadius: "0.6rem",
         padding: "0.7rem 1rem",
       }}
     >
-      <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1rem", color: "#fff" }}>
+      <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1rem", color: "var(--text)" }}>
         <Ic n={emoji} /> {label}
       </span>
       <button
@@ -1282,7 +1282,7 @@ function WidgetToggleRow({
           height: 30,
           borderRadius: 999,
           border: "none",
-          background: checked ? "#4CAF50" : "oklch(0.32 0.04 240)",
+          background: checked ? "#4CAF50" : "var(--n32)",
           position: "relative",
           cursor: "pointer",
           transition: "background 150ms",
@@ -1318,7 +1318,7 @@ interface VilleResult {
 }
 
 function TabParametres() {
-  const { data, updateNomFoyer, updateCodePin, updateVille, updateWidgets } = useData();
+  const { data, updateNomFoyer, updateCodePin, updateVille, updateWidgets, updateTheme } = useData();
   const { active: kioskActive, enter: enterKiosk, exit: exitKiosk } = useKiosk();
   const [, navigateAdmin] = useLocation();
   const [nomFoyer, setNomFoyer] = useState(data.nomFoyer);
@@ -1404,21 +1404,49 @@ function TabParametres() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "2rem", overflowY: "auto", paddingBottom: "2rem" }}>
-      <h3 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600", margin: 0 }}>
+      <h3 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "var(--cffd600)", margin: 0 }}>
         <Ic n="settings" /> Paramètres du Foyer
       </h3>
 
+      {/* Thème d'affichage */}
+      <div style={cardStyle}>
+        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", margin: 0, display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <Ic n="sun" /> Thème d'affichage
+        </h4>
+        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontSize: "0.9rem", color: "var(--n65)", margin: "0.4rem 0 0.8rem" }}>
+          Sombre, clair, ou automatique (clair de 7h à 19h, sombre le reste du temps).
+        </p>
+        <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
+          {([["sombre", "moon", "Sombre"], ["clair", "sun", "Clair"], ["auto", "clock", "Automatique"]] as const).map(([v, ic, lab]) => (
+            <button
+              key={v}
+              onClick={() => updateTheme(v)}
+              style={{
+                fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1rem", cursor: "pointer",
+                padding: "0.6rem 1.2rem", borderRadius: "0.75rem",
+                display: "inline-flex", alignItems: "center", gap: "0.4rem",
+                background: data.theme === v ? "#1565C0" : "var(--n22)",
+                color: data.theme === v ? "#fff" : "var(--text)",
+                border: `2px solid ${data.theme === v ? "#1565C0" : "var(--n35)"}`,
+              }}
+            >
+              <Ic n={ic} /> {lab}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Mode kiosque verrouillé */}
       <div style={cardStyle}>
-        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0, display: "flex", alignItems: "center", gap: "0.5rem" }}>
+        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", margin: 0, display: "flex", alignItems: "center", gap: "0.5rem" }}>
           <Lock size={20} /> Mode kiosque verrouillé
         </h4>
-        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.95rem", color: "oklch(0.85 0.02 240)", margin: 0, lineHeight: 1.5 }}>
+        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.95rem", color: "var(--n85)", margin: 0, lineHeight: 1.5 }}>
           Passe cet appareil en plein écran, garde l'écran allumé et bloque le clic droit, le zoom,
           le bouton retour et les raccourcis clavier courants. Le bouton Administration disparaît.
           Pour quitter : appuyer 5 fois rapidement dans le coin supérieur droit de l'écran, puis saisir le code PIN.
         </p>
-        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "oklch(0.65 0.03 240)", margin: 0, lineHeight: 1.5 }}>
+        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "var(--n65)", margin: 0, lineHeight: 1.5 }}>
           Le réglage est propre à cet appareil. Pour un verrouillage complet sous Windows,
           lance aussi le navigateur en mode kiosque (voir le README).
         </p>
@@ -1438,7 +1466,7 @@ function TabParametres() {
 
       {/* Nom du foyer */}
       <div style={cardStyle}>
-        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
+        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", margin: 0 }}>
           <Ic n="home" /> Nom de la borne
         </h4>
         <input
@@ -1460,7 +1488,7 @@ function TabParametres() {
 
       {/* Ville météo */}
       <div style={cardStyle}>
-        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
+        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", margin: 0 }}>
           <Ic n="cloudsun" /> Ville pour la météo
         </h4>
         <div style={{ display: "flex", gap: "0.6rem", width: "100%" }}>
@@ -1490,11 +1518,11 @@ function TabParametres() {
                 onClick={() => handleSelectVille(v)}
                 style={{
                   textAlign: "left",
-                  background: "oklch(0.20 0.04 240)",
-                  border: "1px solid oklch(0.32 0.04 240)",
+                  background: "var(--n20)",
+                  border: "1px solid var(--n32)",
                   borderRadius: "0.5rem",
                   padding: "0.6rem 0.9rem",
-                  color: "#fff",
+                  color: "var(--text)",
                   fontFamily: "'Baloo 2', sans-serif",
                   fontWeight: 600,
                   fontSize: "0.95rem",
@@ -1507,8 +1535,8 @@ function TabParametres() {
           </div>
         )}
 
-        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "oklch(0.65 0.02 240)" }}>
-          Ville actuelle : <strong style={{ color: "#FFD600" }}>{data.ville}</strong>
+        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "var(--n65)" }}>
+          Ville actuelle : <strong style={{ color: "var(--cffd600)" }}>{data.ville}</strong>
         </div>
 
         {msgVille && (
@@ -1520,10 +1548,10 @@ function TabParametres() {
 
       {/* Widgets de l'accueil */}
       <div style={cardStyle}>
-        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
+        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", margin: 0 }}>
           <Ic n="puzzle" /> Widgets de l'accueil
         </h4>
-        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "oklch(0.60 0.02 240)", margin: 0 }}>
+        <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "var(--n60)", margin: 0 }}>
           Active ou désactive les widgets affichés sur l'écran d'accueil.
         </p>
 
@@ -1558,10 +1586,10 @@ function TabParametres() {
 
       {/* Changement de PIN */}
       <div style={cardStyle}>
-        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
+        <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", margin: 0 }}>
           <Ic n="lock" /> Changer le code PIN
         </h4>
-        <label style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "oklch(0.65 0.02 240)", marginBottom: "-0.5rem" }}>
+        <label style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "var(--n65)", marginBottom: "-0.5rem" }}>
           Code PIN actuel
         </label>
         <input
@@ -1572,7 +1600,7 @@ function TabParametres() {
           placeholder="••••"
           style={styles.input}
         />
-        <label style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "oklch(0.65 0.02 240)", marginBottom: "-0.5rem" }}>
+        <label style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "var(--n65)", marginBottom: "-0.5rem" }}>
           Nouveau code PIN
         </label>
         <input
@@ -1583,7 +1611,7 @@ function TabParametres() {
           placeholder="Min. 4 chiffres"
           style={styles.input}
         />
-        <label style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "oklch(0.65 0.02 240)", marginBottom: "-0.5rem" }}>
+        <label style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "var(--n65)", marginBottom: "-0.5rem" }}>
           Confirmer le nouveau PIN
         </label>
         <input
@@ -1644,14 +1672,14 @@ export default function Admin() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
       }}
     >
       {/* En-tête admin */}
       <div
         style={{
-          background: "oklch(0.16 0.04 240)",
-          borderBottom: "2px solid oklch(0.30 0.04 240)",
+          background: "var(--n16)",
+          borderBottom: "2px solid var(--n30)",
           height: 70,
           display: "flex",
           alignItems: "center",
@@ -1663,10 +1691,10 @@ export default function Admin() {
         <button
           onClick={() => navigate("/")}
           style={{
-            background: "oklch(0.22 0.04 240)",
-            border: "2px solid oklch(0.35 0.04 240)",
+            background: "var(--n22)",
+            border: "2px solid var(--n35)",
             borderRadius: "0.75rem",
-            color: "#fff",
+            color: "var(--text)",
             fontFamily: "'Baloo 2', sans-serif",
             fontWeight: 700,
             fontSize: "1rem",
@@ -1682,7 +1710,7 @@ export default function Admin() {
             fontFamily: "'Baloo 2', sans-serif",
             fontWeight: 800,
             fontSize: "1.5rem",
-            color: "#FFD600",
+            color: "var(--cffd600)",
           }}
         >
           <Ic n="lock" /> Administration
@@ -1695,8 +1723,8 @@ export default function Admin() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               style={{
-                background: activeTab === tab.id ? "#FFD600" : "oklch(0.22 0.04 240)",
-                color: activeTab === tab.id ? "#0D1B2A" : "#fff",
+                background: activeTab === tab.id ? "#FFD600" : "var(--n22)",
+                color: activeTab === tab.id ? "#0D1B2A" : "var(--text)",
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 800,
                 fontSize: "1rem",

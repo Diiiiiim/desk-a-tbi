@@ -194,7 +194,7 @@ export default function Home() {
         style={{
           position: "absolute",
           inset: 0,
-          background: "oklch(0.10 0.04 240 / 0.10)",
+          background: "var(--overlay)",
           zIndex: 0,
         }}
       />
@@ -304,7 +304,7 @@ export default function Home() {
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 800,
                 fontSize: "clamp(2rem, 4vw, 3.2rem)",
-                color: "#FFD600",
+                color: "var(--cffd600)",
                 margin: 0,
                 textShadow: "0 2px 12px oklch(0 0 0 / 0.5)",
               }}
@@ -379,8 +379,8 @@ export default function Home() {
               padding: "0.75rem 1.5rem",
               borderRadius: "2rem",
               border: "none",
-              background: "oklch(0.22 0.04 240)",
-              color: "#FFD600",
+              background: "var(--n22)",
+              color: "var(--cffd600)",
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 700,
               fontSize: "1rem",

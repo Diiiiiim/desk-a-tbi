@@ -65,11 +65,11 @@ export default function Communication() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="message" /> Communication</>} showBack />
 
@@ -80,14 +80,14 @@ export default function Communication() {
             gap: "clamp(1rem, 3vh, 4rem)",
             padding: "clamp(0.6rem, 2vh, 4rem)",
             justifyContent: "center",
-            borderBottom: "2px solid oklch(0.35 0.04 240)",
+            borderBottom: "2px solid var(--n35)",
           }}
         >
           <button
             onClick={() => setActiveTab("aimerais")}
             style={{
-              background: activeTab === "aimerais" ? "#FFD600" : "oklch(0.22 0.04 240)",
-              color: activeTab === "aimerais" ? "#0D1B2A" : "#fff",
+              background: activeTab === "aimerais" ? "#FFD600" : "var(--n22)",
+              color: activeTab === "aimerais" ? "#0D1B2A" : "var(--text)",
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 800,
               fontSize: "clamp(1.2rem, 3.4vh, 4rem)",
@@ -111,8 +111,8 @@ export default function Communication() {
           <button
             onClick={() => setActiveTab("mal")}
             style={{
-              background: activeTab === "mal" ? "#FF6B6B" : "oklch(0.22 0.04 240)",
-              color: "#fff",
+              background: activeTab === "mal" ? "#FF6B6B" : "var(--n22)",
+              color: activeTab === "mal" ? "#fff" : "var(--text)",
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 800,
               fontSize: "clamp(1.2rem, 3.4vh, 4rem)",
@@ -156,7 +156,7 @@ export default function Communication() {
                   fontFamily: "'Baloo 2', sans-serif",
                   fontWeight: 800,
                   fontSize: "clamp(1.6rem, 4.5vh, 5rem)",
-                  color: "#FFD600",
+                  color: "var(--cffd600)",
                   marginBottom: "clamp(0.6rem, 2.5vh, 5rem)",
                   textAlign: "center",
                 }}
@@ -177,12 +177,12 @@ export default function Communication() {
                     style={{
                       background: selectedChoice === choice.label
                         ? "linear-gradient(135deg, #FFD600 0%, #FFC107 100%)"
-                        : "oklch(0.22 0.04 240)",
-                      color: selectedChoice === choice.label ? "#0D1B2A" : "#fff",
+                        : "var(--n22)",
+                      color: selectedChoice === choice.label ? "#0D1B2A" : "var(--text)",
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 700,
                       fontSize: "clamp(1rem, 2.6vh, 3rem)",
-                      border: "2px solid oklch(0.35 0.04 240)",
+                      border: "2px solid var(--n35)",
                       borderRadius: "1.2rem",
                       padding: "clamp(0.7rem, 2.6vh, 4rem) 1rem",
                       cursor: "pointer",
@@ -216,7 +216,7 @@ export default function Communication() {
                   fontFamily: "'Baloo 2', sans-serif",
                   fontWeight: 800,
                   fontSize: "clamp(1.6rem, 4.5vh, 5rem)",
-                  color: "#FF6B6B",
+                  color: "var(--cff6b6b)",
                   marginBottom: "clamp(0.6rem, 2.5vh, 5rem)",
                   textAlign: "center",
                 }}
@@ -237,12 +237,12 @@ export default function Communication() {
                     style={{
                       background: selectedChoice === choice.label
                         ? "linear-gradient(135deg, #FF6B6B 0%, #FF5252 100%)"
-                        : "oklch(0.22 0.04 240)",
-                      color: "#fff",
+                        : "var(--n22)",
+                      color: selectedChoice === choice.label ? "#fff" : "var(--text)",
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 700,
                       fontSize: "clamp(1rem, 2.6vh, 3rem)",
-                      border: "2px solid oklch(0.35 0.04 240)",
+                      border: "2px solid var(--n35)",
                       borderRadius: "1.2rem",
                       padding: "clamp(0.7rem, 2.6vh, 4rem) 1rem",
                       cursor: "pointer",

@@ -104,6 +104,7 @@ export interface AppData {
   widgetAnniversaireActif: boolean;
   widgetTimelineActif: boolean;
   widgetAgendaActif: boolean;
+  theme: 'sombre' | 'clair' | 'auto';
 }
 
 // ─── Convertisseurs DB → App (snake_case → camelCase) ─────────────────────────
@@ -186,6 +187,7 @@ interface DataContextType {
   removeAgendaEvenement: (id: string) => Promise<void>;
   updateMenu: (type: 'midi' | 'soir', updates: Partial<Menu>) => Promise<void>;
   updateNomFoyer: (nom: string) => Promise<void>;
+  updateTheme: (theme: 'sombre' | 'clair' | 'auto') => Promise<void>;
   updateCodePin: (pin: string) => Promise<void>;
   updateVille: (ville: string, lat: number, lon: number) => Promise<void>;
   updateWidgets: (updates: { widgetMeteoActif?: boolean; widgetAnniversaireActif?: boolean; widgetTimelineActif?: boolean; widgetAgendaActif?: boolean }) => Promise<void>;
@@ -217,6 +219,7 @@ const DEFAULT_APP_DATA: AppData = {
   widgetAnniversaireActif: true,
   widgetTimelineActif: true,
   widgetAgendaActif: true,
+  theme: 'sombre',
 };
 
 // IDs menus du jour (pour upsert)
@@ -319,6 +322,7 @@ export function DataProvider({ foyerId, children }: { foyerId: string; children:
         widgetAnniversaireActif: foyerData?.widget_anniversaire_actif ?? true,
         widgetTimelineActif: foyerData?.widget_timeline_actif ?? true,
         widgetAgendaActif: foyerData?.widget_agenda_actif ?? true,
+        theme: (foyerData?.theme as any) || 'sombre',
       });
       setLoading(false);
       } catch (err) {
@@ -562,6 +566,12 @@ export function DataProvider({ foyerId, children }: { foyerId: string; children:
     setAppData(prev => ({ ...prev, nomFoyer: nom }));
   }, [foyerId]);
 
+  const updateTheme = useCallback(async (theme: 'sombre' | 'clair' | 'auto') => {
+    setAppData(prev => ({ ...prev, theme }));
+    const { error } = await supabase.from('foyers').update({ theme }).eq('id', foyerId);
+    if (error) { console.error(error); alert("Enregistrement du thème impossible : " + error.message); }
+  }, [foyerId]);
+
   const resetData = useCallback(() => {
     console.warn('resetData non implémenté en mode Supabase');
   }, [foyerId]);
@@ -577,6 +587,7 @@ export function DataProvider({ foyerId, children }: { foyerId: string; children:
       addAgendaEvenement, updateAgendaEvenement, removeAgendaEvenement,
       updateMenu,
       updateNomFoyer,
+      updateTheme,
       updateCodePin,
       updateVille,
       updateWidgets,

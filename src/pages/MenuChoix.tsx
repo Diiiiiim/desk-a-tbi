@@ -20,11 +20,11 @@ export default function MenuChoix() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="utensils" /> Menu du jour</>} showBack />
 
@@ -49,7 +49,7 @@ export default function MenuChoix() {
               maxHeight: 520,
               borderRadius: "1.5rem",
               border: "3px solid #2E7D32",
-              background: "linear-gradient(160deg, oklch(0.22 0.06 145) 0%, oklch(0.16 0.04 240) 100%)",
+              background: "linear-gradient(160deg, var(--k22-6-145) 0%, var(--n16) 100%)",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -65,10 +65,10 @@ export default function MenuChoix() {
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(46, 125, 50, 0.15)"; }}
           >
             <ClockDial picto="meal" from={12} to={13} color="#43A047" />
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#81C784" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "var(--c81c784)" }}>
               Midi
             </div>
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--text)" }}>
               <Ic n="clock" /> 12h – 13h
             </div>
           </button>
@@ -83,7 +83,7 @@ export default function MenuChoix() {
               maxHeight: 520,
               borderRadius: "1.5rem",
               border: "3px solid #4A148C",
-              background: "linear-gradient(160deg, oklch(0.22 0.06 300) 0%, oklch(0.16 0.04 240) 100%)",
+              background: "linear-gradient(160deg, var(--k22-6-300) 0%, var(--n16) 100%)",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -99,10 +99,10 @@ export default function MenuChoix() {
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(74, 20, 140, 0.15)"; }}
           >
             <ClockDial picto="meal" from={18} to={19} color="#8E24AA" />
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#CE93D8" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "var(--cce93d8)" }}>
               Soir
             </div>
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--text)" }}>
               <Ic n="clock" /> 18h – 19h
             </div>
           </button>

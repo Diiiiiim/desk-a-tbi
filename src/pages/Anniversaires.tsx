@@ -86,11 +86,11 @@ export default function Anniversaires() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="cake" /> Anniversaires</>} showBack />
 
@@ -161,7 +161,7 @@ export default function Anniversaires() {
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 800,
                         fontSize: "1.8rem",
-                        color: "#fff",
+                        color: "var(--text)",
                         textAlign: "center",
                       }}
                     >
@@ -172,7 +172,7 @@ export default function Anniversaires() {
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 700,
                         fontSize: "1.3rem",
-                        color: "#FFD600",
+                        color: "var(--cffd600)",
                       }}
                     >
                       {b.age} ans !
@@ -189,7 +189,7 @@ export default function Anniversaires() {
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 700,
                 fontSize: "1.2rem",
-                color: "oklch(0.65 0.02 240)",
+                color: "var(--n65)",
                 textAlign: "center",
                 marginTop: "2rem",
               }}
@@ -206,7 +206,7 @@ export default function Anniversaires() {
                   fontFamily: "'Baloo 2', sans-serif",
                   fontWeight: 800,
                   fontSize: "1.8rem",
-                  color: "#FFB347",
+                  color: "var(--cffb347)",
                   marginBottom: "1.5rem",
                   textAlign: "center",
                 }}
@@ -230,7 +230,7 @@ export default function Anniversaires() {
                       alignItems: "center",
                       gap: "0.8rem",
                       padding: "1rem",
-                      background: "oklch(0.22 0.04 240)",
+                      background: "var(--n22)",
                     }}
                   >
                     {b.resident.photo && (
@@ -251,7 +251,7 @@ export default function Anniversaires() {
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 700,
                         fontSize: "1.2rem",
-                        color: "#fff",
+                        color: "var(--text)",
                         textAlign: "center",
                       }}
                     >
@@ -262,7 +262,7 @@ export default function Anniversaires() {
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 700,
                         fontSize: "1rem",
-                        color: "#FFB347",
+                        color: "var(--cffb347)",
                       }}
                     >
                       {b.age} ans
@@ -272,7 +272,7 @@ export default function Anniversaires() {
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 600,
                         fontSize: "0.9rem",
-                        color: "oklch(0.65 0.02 240)",
+                        color: "var(--n65)",
                       }}
                     >
                       dans {b.daysUntil} jour{b.daysUntil !== 1 ? 's' : ''}

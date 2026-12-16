@@ -27,7 +27,7 @@ export default function BrandBadge() {
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 800,
           fontSize: "0.68rem",
-          color: "#FFD600",
+          color: "var(--cffd600)",
           letterSpacing: "0.01em",
         }}
       >
@@ -38,7 +38,7 @@ export default function BrandBadge() {
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 500,
           fontSize: "0.58rem",
-          color: "oklch(0.65 0.02 240)",
+          color: "var(--n65)",
         }}
       >
         by Desk-A

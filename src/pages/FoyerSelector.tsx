@@ -16,7 +16,7 @@ export default function FoyerSelector() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         gap: "1.5rem",
         padding: "2rem",
         textAlign: "center",
@@ -28,7 +28,7 @@ export default function FoyerSelector() {
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 800,
           fontSize: "2rem",
-          color: "#FFD600",
+          color: "var(--cffd600)",
           margin: 0,
         }}
       >
@@ -38,7 +38,7 @@ export default function FoyerSelector() {
         style={{
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 600,
-          color: "oklch(0.65 0.02 240)",
+          color: "var(--n65)",
           maxWidth: 420,
         }}
       >

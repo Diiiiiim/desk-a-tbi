@@ -57,7 +57,7 @@ export default function KioskGuard() {
         <div
           style={{
             position: "fixed", inset: 0, zIndex: 800,
-            background: "oklch(0.13 0.04 240)", color: "#FFD600",
+            background: "var(--n13)", color: "var(--cffd600)",
             display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
             gap: "1.2rem", textAlign: "center", padding: "2rem",
             fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.5rem",

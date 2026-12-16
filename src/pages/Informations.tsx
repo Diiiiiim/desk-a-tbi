@@ -125,7 +125,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
             fontFamily: "'Baloo 2', sans-serif",
             fontWeight: 800,
             fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
-            color: "#FFD600",
+            color: "var(--cffd600)",
             margin: 0,
             lineHeight: 1.2,
             paddingRight: "3rem",
@@ -159,7 +159,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 500,
               fontSize: "1.2rem",
-              color: "#fff",
+              color: "var(--text)",
               margin: 0,
               lineHeight: 1.6,
             }}
@@ -176,7 +176,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 800,
                 fontSize: "1.4rem",
-                color: "#FFD600",
+                color: "var(--cffd600)",
                 marginBottom: "1rem",
                 textTransform: "uppercase",
                 letterSpacing: "0.05em",
@@ -188,7 +188,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
               {residents.map(r => (
                 <div key={r.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                   <PhotoCircle photo={r.photo} prenom={r.prenom} size={100} borderColor="#FFD600" />
-                  <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1rem", color: "#fff", textAlign: "center" }}>
+                  <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1rem", color: "var(--text)", textAlign: "center" }}>
                     {r.prenom}
                   </span>
                 </div>
@@ -217,7 +217,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
               {educateurs.map(e => (
                 <div key={e.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                   <PhotoCircle photo={e.photo} prenom={e.prenom} size={100} borderColor="#E65100" />
-                  <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1rem", color: "#fff", textAlign: "center" }}>
+                  <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1rem", color: "var(--text)", textAlign: "center" }}>
                     {e.prenom}
                   </span>
                 </div>
@@ -260,11 +260,11 @@ export default function Informations() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="info" /> Informations & Événements</>} showBack />
 
@@ -289,7 +289,7 @@ export default function Informations() {
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 600,
                 fontSize: "1.4rem",
-                color: "oklch(0.55 0.02 240)",
+                color: "var(--n55)",
                 textAlign: "center",
               }}
             >
@@ -363,7 +363,7 @@ export default function Informations() {
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 800,
                         fontSize: "clamp(1.3rem, 3vh, 3rem)",
-                        color: "#FFD600",
+                        color: "var(--cffd600)",
                       }}
                     >
                       {evt.titre}
@@ -394,7 +394,7 @@ export default function Informations() {
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 500,
                           fontSize: "clamp(0.95rem, 2.2vh, 2rem)",
-                          color: "#fff",
+                          color: "var(--text)",
                           margin: 0,
                           lineHeight: 1.5,
                         }}
@@ -411,7 +411,7 @@ export default function Informations() {
                             fontFamily: "'Baloo 2', sans-serif",
                             fontWeight: 700,
                             fontSize: "0.85rem",
-                            color: "oklch(0.65 0.02 240)",
+                            color: "var(--n65)",
                             textTransform: "uppercase",
                             letterSpacing: "0.05em",
                             marginBottom: "0.4rem",
@@ -428,7 +428,7 @@ export default function Informations() {
                                   fontFamily: "'Baloo 2', sans-serif",
                                   fontWeight: 600,
                                   fontSize: "0.9rem",
-                                  color: "#fff",
+                                  color: "var(--text)",
                                   textAlign: "center",
                                   maxWidth: 84,
                                   overflow: "hidden",
@@ -452,7 +452,7 @@ export default function Informations() {
                             fontFamily: "'Baloo 2', sans-serif",
                             fontWeight: 700,
                             fontSize: "0.85rem",
-                            color: "oklch(0.65 0.02 240)",
+                            color: "var(--n65)",
                             textTransform: "uppercase",
                             letterSpacing: "0.05em",
                             marginBottom: "0.4rem",
@@ -469,7 +469,7 @@ export default function Informations() {
                                   fontFamily: "'Baloo 2', sans-serif",
                                   fontWeight: 600,
                                   fontSize: "0.9rem",
-                                  color: "#fff",
+                                  color: "var(--text)",
                                   textAlign: "center",
                                   maxWidth: 84,
                                   overflow: "hidden",

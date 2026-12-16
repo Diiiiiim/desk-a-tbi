@@ -20,11 +20,11 @@ export default function Educateurs() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="users" /> Éducateurs du jour</>} showBack />
 
@@ -46,7 +46,7 @@ export default function Educateurs() {
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 600,
               fontSize: "1.5rem",
-              color: "oklch(0.55 0.02 240)",
+              color: "var(--n55)",
               textAlign: "center",
             }}
           >
@@ -88,7 +88,7 @@ export default function Educateurs() {
                     fontFamily: "'Baloo 2', sans-serif",
                     fontWeight: 800,
                     fontSize: "clamp(1.4rem, 2.5vw, 1.9rem)",
-                    color: "#fff",
+                    color: "var(--text)",
                     textAlign: "center",
                   }}
                 >

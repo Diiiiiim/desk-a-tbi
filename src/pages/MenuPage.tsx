@@ -73,11 +73,11 @@ export default function MenuPage({ type }: MenuPageProps) {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={title} showBack />
 
@@ -151,7 +151,7 @@ export default function MenuPage({ type }: MenuPageProps) {
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 800,
                       fontSize: "clamp(0.95rem, 1.6vw, 1.3rem)",
-                      color: "#FFD600",
+                      color: "var(--cffd600)",
                       textAlign: "center",
                     }}
                   >
@@ -178,7 +178,7 @@ export default function MenuPage({ type }: MenuPageProps) {
                         alignItems: "center",
                         justifyContent: "center",
                         fontSize: "3rem",
-                        color: "oklch(0.40 0.04 240)",
+                        color: "var(--n40)",
                         width: "100%",
                       }}
                     >
@@ -192,10 +192,10 @@ export default function MenuPage({ type }: MenuPageProps) {
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 600,
                         fontSize: "clamp(0.8rem, 1.3vw, 1rem)",
-                        color: "#fff",
+                        color: isCatPlaying ? "#fff" : "var(--text)",
                         textAlign: "center",
                         padding: "0.5rem 0.8rem",
-                        background: isCatPlaying ? "oklch(0.32 0.06 95)" : "oklch(0.20 0.04 240)",
+                        background: isCatPlaying ? "var(--k32-6-95)" : "var(--n20)",
                         borderRadius: "0.5rem",
                         width: "100%",
                         cursor: "pointer",
@@ -222,10 +222,10 @@ export default function MenuPage({ type }: MenuPageProps) {
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 600,
                 fontSize: "clamp(1rem, 1.8vw, 1.4rem)",
-                color: "#fff",
+                color: playingKey === "global" ? "#fff" : "var(--text)",
                 textAlign: "center",
                 padding: "0.75rem 1.5rem",
-                background: playingKey === "global" ? "oklch(0.30 0.04 240)" : "oklch(0.22 0.04 240)",
+                background: playingKey === "global" ? "var(--n30)" : "var(--n22)",
                 borderRadius: "0.5rem",
                 maxWidth: "1100px",
                 width: "100%",

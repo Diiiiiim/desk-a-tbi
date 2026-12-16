@@ -24,7 +24,7 @@ export default function PhotoCircle({
         height: size,
         borderRadius: "50%",
         border: `3px solid ${borderColor}`,
-        background: "oklch(0.22 0.04 240)",
+        background: "var(--n22)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -45,7 +45,7 @@ export default function PhotoCircle({
             fontFamily: "'Baloo 2', sans-serif",
             fontWeight: 800,
             fontSize: size * 0.4,
-            color: borderColor,
+            color: borderColor === "#FFD600" ? "var(--cffd600)" : borderColor,
           }}
         >
           {initial}

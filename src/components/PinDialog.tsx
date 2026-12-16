@@ -75,9 +75,9 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
   const btnStyle = {
     width: 80, height: 80,
     borderRadius: "0.75rem",
-    background: "oklch(0.22 0.04 240)",
-    border: "2px solid oklch(0.35 0.04 240)",
-    color: "#fff",
+    background: "var(--n22)",
+    border: "2px solid var(--n35)",
+    color: "var(--text)",
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 800,
     fontSize: "1.8rem",
@@ -89,8 +89,8 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
     <div className="pin-overlay">
       <div
         style={{
-          background: "oklch(0.18 0.04 240)",
-          border: "2px solid oklch(0.30 0.04 240)",
+          background: "var(--n18)",
+          border: "2px solid var(--n30)",
           borderRadius: "1.5rem",
           padding: "2.5rem",
           display: "flex",
@@ -112,7 +112,7 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
           }
         `}</style>
 
-        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.6rem", color: "#FFD600" }}>
+        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.6rem", color: "var(--cffd600)" }}>
           <Ic n="lock" /> Code PIN
         </div>
 
@@ -126,7 +126,7 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
                 borderRadius: "50%",
                 background: i < input.length
                   ? (error ? "#C62828" : "#FFD600")
-                  : "oklch(0.30 0.04 240)",
+                  : "var(--n30)",
                 transition: "background 150ms",
               }}
             />
@@ -134,7 +134,7 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
         </div>
 
         {error && (
-          <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1rem", color: "#EF9A9A" }}>
+          <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1rem", color: "var(--cef9a9a)" }}>
             Code incorrect. Réessayez.
           </div>
         )}
@@ -148,11 +148,11 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
               style={{ ...btnStyle, gridColumn: d === "0" ? "2 / 3" : undefined }}
               onPointerDown={e => {
                 (e.currentTarget as HTMLButtonElement).style.transform = "scale(0.92)";
-                (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.30 0.04 240)";
+                (e.currentTarget as HTMLButtonElement).style.background = "var(--n30)";
               }}
               onPointerUp={e => {
                 (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
-                (e.currentTarget as HTMLButtonElement).style.background = "oklch(0.22 0.04 240)";
+                (e.currentTarget as HTMLButtonElement).style.background = "var(--n22)";
               }}
             >
               {d}
@@ -168,7 +168,7 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
             style={{
               width: "100%", height: 56,
               borderRadius: "0.75rem",
-              background: checking ? "oklch(0.35 0.04 240)" : "#FFD600",
+              background: checking ? "var(--n35)" : "#FFD600",
               border: "none",
               color: "#0D1B2A",
               fontFamily: "'Baloo 2', sans-serif",
@@ -187,9 +187,9 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
             style={{
               flex: 1, height: 56,
               borderRadius: "0.75rem",
-              background: "oklch(0.22 0.04 240)",
-              border: "2px solid oklch(0.35 0.04 240)",
-              color: "#fff",
+              background: "var(--n22)",
+              border: "2px solid var(--n35)",
+              color: "var(--text)",
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 700, fontSize: "1.1rem",
               cursor: "pointer",

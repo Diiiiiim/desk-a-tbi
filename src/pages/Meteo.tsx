@@ -130,11 +130,11 @@ export default function Meteo() {
         width: "100vw", height: "100vh",
         display: "flex", flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="cloudsun" /> Météo — {ville}</>} showBack />
 
@@ -147,13 +147,13 @@ export default function Meteo() {
           }}
         >
           {loading && (
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.4rem", color: "oklch(0.65 0.02 240)" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.4rem", color: "var(--n65)" }}>
               <Ic n="loader" /> Chargement de la météo...
             </div>
           )}
 
           {error && (
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#FF6B6B", textAlign: "center" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--cff6b6b)", textAlign: "center" }}>
               <Ic n="alert" /> {error}
             </div>
           )}
@@ -161,46 +161,46 @@ export default function Meteo() {
           {meteo && (
             <>
               <div style={{ width: "100%", maxWidth: "1200px", flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "1rem" }}>
-                <h3 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.8rem", color: "#FFD600", margin: 0 }}>
+                <h3 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.8rem", color: "var(--cffd600)", margin: 0 }}>
                   <Ic n="calendar" /> Prévisions horaires
                 </h3>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "1rem", width: "100%" }}>
                   {meteo.hourly.map((slot, idx) => (
                     <div key={idx} className="kiosque-card" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.8rem", padding: "1.2rem" }}>
-                      <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#FFD600" }}>{slot.time}</div>
+                      <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "var(--cffd600)" }}>{slot.time}</div>
                       <div style={{ fontSize: "2.8rem" }}><Ic n={slot.icon} /></div>
-                      <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.4rem", color: "#FFD600" }}>{slot.temperature}°C</div>
-                      <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "oklch(0.75 0.02 240)", textAlign: "center" }}>{slot.description}</div>
+                      <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.4rem", color: "var(--cffd600)" }}>{slot.temperature}°C</div>
+                      <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "var(--n75)", textAlign: "center" }}>{slot.description}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div style={{ width: "100%", maxWidth: "1200px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "1rem", padding: "1rem", background: "oklch(0.15 0.04 240)", borderRadius: "1rem", borderTop: "2px solid oklch(0.35 0.04 240)" }}>
+              <div style={{ width: "100%", maxWidth: "1200px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "1rem", padding: "1rem", background: "var(--n15)", borderRadius: "1rem", borderTop: "2px solid var(--n35)" }}>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                   <div style={{ fontSize: "2.5rem" }}><Ic n={meteo.icon} /></div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Actuel</div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.temperature}°C</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "var(--n65)", textTransform: "uppercase" }}>Actuel</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "var(--cffd600)" }}>{meteo.temperature}°C</div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                   <div style={{ fontSize: "2rem" }}><Ic n="thermometer" /></div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Températures</div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.tempMin}° → {meteo.tempMax}°</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "var(--n65)", textTransform: "uppercase" }}>Températures</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "var(--cffd600)" }}>{meteo.tempMin}° → {meteo.tempMax}°</div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                   <div style={{ fontSize: "2rem" }}><Ic n="droplets" /></div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Humidité</div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.humidity}%</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "var(--n65)", textTransform: "uppercase" }}>Humidité</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "var(--cffd600)" }}>{meteo.humidity}%</div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                   <div style={{ fontSize: "2rem" }}><Ic n="wind" /></div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Vent</div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.windSpeed} km/h</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "var(--n65)", textTransform: "uppercase" }}>Vent</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "var(--cffd600)" }}>{meteo.windSpeed} km/h</div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
                   <div style={{ fontSize: "2rem" }}><Ic n="cloudrain" /></div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Pluie</div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.precipitation.toFixed(1)} mm</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "var(--n65)", textTransform: "uppercase" }}>Pluie</div>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "var(--cffd600)" }}>{meteo.precipitation.toFixed(1)} mm</div>
                 </div>
               </div>
             </>

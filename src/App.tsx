@@ -11,6 +11,7 @@
  * avec des chemins absolus ("/activites", "/admin", ...) sans aucune
  * modification : Wouter ajoute/retire le préfixe /f/:slug automatiquement.
  */
+import ThemeApplier from "@/components/ThemeApplier";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -44,6 +45,7 @@ import Ic from "@/components/Ic";
 function FoyerRoutes() {
   return (
     <>
+      <ThemeApplier />
       <BrandBadge />
       <KioskGuard />
       <Switch>
@@ -106,8 +108,8 @@ function FoyerGate({ slug }: { slug: string }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "oklch(0.13 0.04 240)",
-          color: "#FFD600",
+          background: "var(--n13)",
+          color: "var(--cffd600)",
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 700,
           fontSize: "1.4rem",

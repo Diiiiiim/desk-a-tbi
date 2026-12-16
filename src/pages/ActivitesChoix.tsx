@@ -26,11 +26,11 @@ export default function ActivitesChoix() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="palette" /> Activités du jour</>} showBack />
 
@@ -55,7 +55,7 @@ export default function ActivitesChoix() {
               maxHeight: 520,
               borderRadius: "1.5rem",
               border: "3px solid #FFD600",
-              background: "linear-gradient(160deg, oklch(0.22 0.06 95) 0%, oklch(0.16 0.04 240) 100%)",
+              background: "linear-gradient(160deg, var(--k22-6-95) 0%, var(--n16) 100%)",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -71,10 +71,10 @@ export default function ActivitesChoix() {
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(255, 214, 0, 0.15)"; }}
           >
             <ClockDial picto="group" from={10} to={12} color="#FFB300" />
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#FFD600" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "var(--cffd600)" }}>
               Matin
             </div>
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--text)" }}>
               <Ic n="clock" /> 10h – 12h
             </div>
             <div
@@ -103,7 +103,7 @@ export default function ActivitesChoix() {
               maxHeight: 520,
               borderRadius: "1.5rem",
               border: "3px solid #4FC3F7",
-              background: "linear-gradient(160deg, oklch(0.22 0.06 220) 0%, oklch(0.16 0.04 240) 100%)",
+              background: "linear-gradient(160deg, var(--k22-6-220) 0%, var(--n16) 100%)",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -119,10 +119,10 @@ export default function ActivitesChoix() {
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(79, 195, 247, 0.15)"; }}
           >
             <ClockDial picto="group" from={14} to={16} color="#29B6F6" />
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#4FC3F7" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "var(--c4fc3f7)" }}>
               Après-midi
             </div>
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "var(--text)" }}>
               <Ic n="clock" /> 14h – 16h
             </div>
             <div

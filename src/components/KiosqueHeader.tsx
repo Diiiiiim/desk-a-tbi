@@ -56,10 +56,10 @@ export default function KiosqueHeader({ title, showBack = false }: KiosqueHeader
         onClick={() => showBack ? navigate("/") : window.location.reload()}
         title={showBack ? "Retour à l'accueil" : "Actualiser la page"}
         style={{
-          background: showBack ? "#1565C0" : "oklch(0.22 0.04 240)",
-          border: showBack ? "2px solid #1565C0" : "2px solid oklch(0.35 0.04 240)",
+          background: showBack ? "#1565C0" : "var(--n22)",
+          border: showBack ? "2px solid #1565C0" : "2px solid var(--n35)",
           borderRadius: "0.75rem",
-          color: "#fff",
+          color: showBack ? "#fff" : "var(--text)",
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 700,
           fontSize: "1rem",
@@ -89,7 +89,7 @@ export default function KiosqueHeader({ title, showBack = false }: KiosqueHeader
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 800,
               fontSize: "clamp(1.4rem, 2.5vw, 2rem)",
-              color: "#FFD600",
+              color: "var(--cffd600)",
               letterSpacing: "0.02em",
             }}
           >
@@ -101,7 +101,7 @@ export default function KiosqueHeader({ title, showBack = false }: KiosqueHeader
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 800,
               fontSize: "clamp(1.2rem, 2vw, 1.6rem)",
-              color: "#FFD600",
+              color: "var(--cffd600)",
             }}
           >
             <Ic n="home" /> {data.nomFoyer}
@@ -117,7 +117,7 @@ export default function KiosqueHeader({ title, showBack = false }: KiosqueHeader
           fontFamily: "'Baloo 2', sans-serif",
           fontWeight: 700,
           fontSize: "clamp(0.95rem, 1.5vw, 1.2rem)",
-          color: "oklch(0.85 0.02 240)",
+          color: "var(--n85)",
         }}
       >
         <Ic n="calendar" /> {dateStr}

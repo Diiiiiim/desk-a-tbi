@@ -52,7 +52,7 @@ function EventCard({ ev, onClick }: { ev: AgendaEvenement; onClick: () => void }
         display: "flex",
         alignItems: "center",
         gap: "1rem",
-        borderLeft: `6px solid ${passe ? "oklch(0.40 0.02 240)" : "#4FC3F7"}`,
+        borderLeft: `6px solid ${passe ? "var(--n40)" : "#4FC3F7"}`,
         opacity: passe ? 0.6 : 1,
         padding: "1rem",
         cursor: "pointer",
@@ -72,11 +72,11 @@ function EventCard({ ev, onClick }: { ev: AgendaEvenement; onClick: () => void }
         <div style={{ fontSize: "2.2rem", flexShrink: 0 }}>{ev.emoji}</div>
       )}
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.1rem", color: "#4FC3F7" }}>
+        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.1rem", color: "var(--c4fc3f7)" }}>
           {ev.titre} {ev.lienUrl && <span style={{ fontSize: "1rem" }}><Ic n="link" /></span>}
         </div>
         {ev.dateDebut && (
-          <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "#fff", marginTop: "0.15rem" }}>
+          <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "var(--text)", marginTop: "0.15rem" }}>
             <Ic n="calendar" /> {formatDateFR(ev.dateDebut)}
             {ev.dateFin && ev.dateFin !== ev.dateDebut && <> → {formatDateFR(ev.dateFin)}</>}
           </div>
@@ -88,8 +88,8 @@ function EventCard({ ev, onClick }: { ev: AgendaEvenement; onClick: () => void }
             fontFamily: "'Baloo 2', sans-serif",
             fontWeight: 800,
             fontSize: "0.8rem",
-            color: passe ? "oklch(0.55 0.02 240)" : "#0D1B2A",
-            background: passe ? "oklch(0.25 0.02 240)" : "#4FC3F7",
+            color: passe ? "var(--n55)" : "#0D1B2A",
+            background: passe ? "var(--n25)" : "#4FC3F7",
             padding: "0.4rem 0.7rem",
             borderRadius: "0.8rem",
             flexShrink: 0,
@@ -132,11 +132,11 @@ function LoisirCard({ ev, onClick }: { ev: AgendaEvenement; onClick: () => void 
         <div style={{ fontSize: "2.2rem", flexShrink: 0 }}>{ev.emoji}</div>
       )}
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.1rem", color: "#CE93D8" }}>
+        <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.1rem", color: "var(--cce93d8)" }}>
           {ev.titre} {ev.lienUrl && <span style={{ fontSize: "1rem" }}><Ic n="link" /></span>}
         </div>
         {ev.description && (
-          <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.88rem", color: "oklch(0.70 0.02 240)", marginTop: "0.15rem" }}>
+          <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.88rem", color: "var(--n70)", marginTop: "0.15rem" }}>
             {ev.description}
           </div>
         )}
@@ -255,7 +255,7 @@ function EventZoomModal({ ev, onClose }: { ev: AgendaEvenement; onClose: () => v
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 500,
               fontSize: "1.2rem",
-              color: "#fff",
+              color: "var(--text)",
               margin: 0,
               lineHeight: 1.6,
             }}
@@ -323,7 +323,7 @@ export default function MonAgenda() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
@@ -331,7 +331,7 @@ export default function MonAgenda() {
         .hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
       `}</style>
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="calendardays" /> Mon espace</>} showBack />
 
@@ -381,14 +381,14 @@ export default function MonAgenda() {
                     photo={r.photo}
                     prenom={r.prenom}
                     size={tileSize}
-                    borderColor={isSelected ? "#FFD600" : "oklch(0.40 0.04 240)"}
+                    borderColor={isSelected ? "#FFD600" : "var(--n40)"}
                   />
                   <span
                     style={{
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 700,
                       fontSize: selectedResidentId ? "1rem" : "1.4rem",
-                      color: isSelected ? "#FFD600" : "#fff",
+                      color: isSelected ? "var(--cffd600)" : "var(--text)",
                       transition: "font-size 250ms ease",
                     }}
                   >
@@ -398,7 +398,7 @@ export default function MonAgenda() {
               );
             })}
             {data.residents.length === 0 && (
-              <div style={{ color: "oklch(0.55 0.02 240)", fontFamily: "'Baloo 2', sans-serif" }}>
+              <div style={{ color: "var(--n55)", fontFamily: "'Baloo 2', sans-serif" }}>
                 Aucun résident enregistré.
               </div>
             )}
@@ -414,7 +414,7 @@ export default function MonAgenda() {
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 600,
                 fontSize: "1.3rem",
-                color: "oklch(0.55 0.02 240)",
+                color: "var(--n55)",
                 textAlign: "center",
                 padding: "2rem 0",
               }}
@@ -427,10 +427,10 @@ export default function MonAgenda() {
                 <button
                   onClick={() => setSelectedResidentId(null)}
                   style={{
-                    background: "oklch(0.22 0.04 240)",
-                    border: "2px solid oklch(0.35 0.04 240)",
+                    background: "var(--n22)",
+                    border: "2px solid var(--n35)",
                     borderRadius: "0.7rem",
-                    color: "#fff",
+                    color: "var(--text)",
                     fontFamily: "'Baloo 2', sans-serif",
                     fontWeight: 700,
                     fontSize: "0.95rem",
@@ -453,7 +453,7 @@ export default function MonAgenda() {
                     fontFamily: "'Baloo 2', sans-serif",
                     fontWeight: 800,
                     fontSize: "1.5rem",
-                    color: "#fff",
+                    color: "var(--text)",
                   }}
                 >
                   Espace de {selectedResident.prenom}
@@ -469,7 +469,7 @@ export default function MonAgenda() {
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 800,
                       fontSize: "1.15rem",
-                      color: "#4FC3F7",
+                      color: "var(--c4fc3f7)",
                       flexShrink: 0,
                       display: "flex",
                       alignItems: "center",
@@ -489,7 +489,7 @@ export default function MonAgenda() {
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 600,
                           fontSize: "1rem",
-                          color: "oklch(0.55 0.02 240)",
+                          color: "var(--n55)",
                           textAlign: "center",
                         }}
                       >
@@ -504,7 +504,7 @@ export default function MonAgenda() {
                 </div>
 
                 {/* Séparateur vertical */}
-                <div style={{ width: 2, background: "oklch(0.28 0.04 240)", flexShrink: 0 }} />
+                <div style={{ width: 2, background: "var(--n28)", flexShrink: 0 }} />
 
                 {/* Colonne Loisirs / Divertissement */}
                 <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.6rem", overflow: "hidden" }}>
@@ -513,7 +513,7 @@ export default function MonAgenda() {
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 800,
                       fontSize: "1.15rem",
-                      color: "#CE93D8",
+                      color: "var(--cce93d8)",
                       flexShrink: 0,
                       display: "flex",
                       alignItems: "center",
@@ -533,7 +533,7 @@ export default function MonAgenda() {
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 600,
                           fontSize: "1rem",
-                          color: "oklch(0.55 0.02 240)",
+                          color: "var(--n55)",
                           textAlign: "center",
                         }}
                       >

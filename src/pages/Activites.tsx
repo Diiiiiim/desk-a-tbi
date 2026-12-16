@@ -99,7 +99,7 @@ function ActiviteZoomModal({ activite, color, onClose }: ActiviteZoomModalProps)
                 height: 120,
                 objectFit: "contain",
                 borderRadius: "0.75rem",
-                background: "oklch(0.18 0.04 240)",
+                background: "var(--n18)",
                 padding: "0.5rem",
                 flexShrink: 0,
               }}
@@ -110,7 +110,7 @@ function ActiviteZoomModal({ activite, color, onClose }: ActiviteZoomModalProps)
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 800,
               fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
-              color: "#FFD600",
+              color: "var(--cffd600)",
               margin: 0,
               lineHeight: 1.2,
             }}
@@ -149,7 +149,7 @@ function ActiviteZoomModal({ activite, color, onClose }: ActiviteZoomModalProps)
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 600,
                       fontSize: "1rem",
-                      color: "#fff",
+                      color: "var(--text)",
                       textAlign: "center",
                     }}
                   >
@@ -191,7 +191,7 @@ function ActiviteZoomModal({ activite, color, onClose }: ActiviteZoomModalProps)
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 600,
                       fontSize: "1rem",
-                      color: "#fff",
+                      color: "var(--text)",
                       textAlign: "center",
                     }}
                   >
@@ -260,7 +260,7 @@ function ActiviteBloc({
             fontFamily: "'Baloo 2', sans-serif",
             fontWeight: 800,
             fontSize: "clamp(1.3rem, 2.2vw, 1.8rem)",
-            color,
+            color: color === "#FFD600" ? "var(--cffd600)" : color === "#4FC3F7" ? "var(--c4fc3f7)" : color,
             display: "flex",
             alignItems: "center",
             gap: "0.5rem",
@@ -280,7 +280,7 @@ function ActiviteBloc({
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 600,
               fontSize: "1.2rem",
-              color: "oklch(0.55 0.02 240)",
+              color: "var(--n55)",
             }}
           >
             Aucune activité programmée
@@ -308,7 +308,7 @@ function ActiviteBloc({
                   key={activite.id}
                   onClick={() => setSelectedActiviteId(activite.id)}
                   style={{
-                    background: "oklch(0.22 0.04 240)",
+                    background: "var(--n22)",
                     border: `2px solid ${color}44`,
                     borderRadius: "0.75rem",
                     padding: "1rem",
@@ -345,7 +345,7 @@ function ActiviteBloc({
                           height: 60,
                           objectFit: "contain",
                           borderRadius: "0.5rem",
-                          background: "oklch(0.18 0.04 240)",
+                          background: "var(--n18)",
                           padding: "0.2rem",
                           flexShrink: 0,
                         }}
@@ -356,7 +356,7 @@ function ActiviteBloc({
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 800,
                         fontSize: "1.1rem",
-                        color: "#FFD600",
+                        color: "var(--cffd600)",
                         lineHeight: 1.2,
                       }}
                     >
@@ -372,7 +372,7 @@ function ActiviteBloc({
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 700,
                           fontSize: "0.9rem",
-                          color: "oklch(0.65 0.02 240)",
+                          color: "var(--n65)",
                           textTransform: "uppercase",
                           letterSpacing: "0.05em",
                           marginBottom: "0.3rem",
@@ -402,7 +402,7 @@ function ActiviteBloc({
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 700,
                           fontSize: "0.9rem",
-                          color: "oklch(0.65 0.02 240)",
+                          color: "var(--n65)",
                           textTransform: "uppercase",
                           letterSpacing: "0.05em",
                           marginBottom: "0.3rem",
@@ -461,11 +461,11 @@ export default function Activites({ horaire }: ActivitesProps) {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={label} showBack />
 

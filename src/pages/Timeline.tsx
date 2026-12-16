@@ -74,11 +74,11 @@ export default function Timeline() {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
-        background: "oklch(0.13 0.04 240)",
+        background: "var(--n13)",
         position: "relative",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
+      <div style={{ position: "absolute", inset: 0, background: "var(--overlay)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
         <KiosqueHeader title={<><Ic n="clock" /> Ma journée</>} showBack />
 
@@ -101,7 +101,7 @@ export default function Timeline() {
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 800,
               fontSize: "clamp(1.8rem, 4vw, 2.6rem)",
-              color: "#FFD600",
+              color: "var(--cffd600)",
             }}
           >
             <Ic n="clock" /> {heureActuelle}
@@ -113,7 +113,7 @@ export default function Timeline() {
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 600,
                 fontSize: "1.3rem",
-                color: "oklch(0.55 0.02 240)",
+                color: "var(--n55)",
                 textAlign: "center",
               }}
             >
@@ -138,7 +138,7 @@ export default function Timeline() {
                   left: 0,
                   right: 0,
                   height: 6,
-                  background: "oklch(0.30 0.04 240)",
+                  background: "var(--n30)",
                   borderRadius: 3,
                   zIndex: 0,
                   transform: "translateY(-50%)",
@@ -193,9 +193,9 @@ export default function Timeline() {
                           background: isActive
                             ? "linear-gradient(135deg, #FFD600 0%, #FFC107 100%)"
                             : isPast
-                              ? "oklch(0.30 0.06 145)"
-                              : "oklch(0.22 0.04 240)",
-                          border: isActive ? "6px solid #fff" : "3px solid oklch(0.35 0.04 240)",
+                              ? "var(--k30-6-145)"
+                              : "var(--n22)",
+                          border: isActive ? "6px solid #fff" : "3px solid var(--n35)",
                           boxShadow: isActive
                             ? "0 0 0 10px oklch(0.85 0.18 95 / 0.25), 0 16px 40px rgba(255, 214, 0, 0.6)"
                             : "none",
@@ -243,7 +243,7 @@ export default function Timeline() {
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 800,
                           fontSize: isActive ? "1.7rem" : "0.9rem",
-                          color: isActive ? "#FFD600" : "#fff",
+                          color: isActive ? "var(--cffd600)" : "var(--text)",
                           transition: "all 250ms ease",
                         }}
                       >
@@ -256,7 +256,7 @@ export default function Timeline() {
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 700,
                           fontSize: isActive ? "1.5rem" : "0.78rem",
-                          color: isActive ? "#fff" : "oklch(0.70 0.02 240)",
+                          color: isActive ? "#fff" : "var(--n70)",
                           textAlign: "center",
                           lineHeight: 1.2,
                           maxWidth: isActive ? 220 : 100,

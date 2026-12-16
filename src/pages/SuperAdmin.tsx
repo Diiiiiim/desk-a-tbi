@@ -191,11 +191,11 @@ export default function SuperAdmin() {
             onChange={e => { setPasswordInput(e.target.value); setAuthError(false); }}
             onKeyDown={e => e.key === "Enter" && handleLogin()}
             placeholder="Mot de passe"
-            style={{ ...styles.input, borderColor: authError ? "#C62828" : "oklch(0.32 0.04 240)" }}
+            style={{ ...styles.input, borderColor: authError ? "#C62828" : "var(--n32)" }}
             autoFocus
           />
           {authError && (
-            <div style={{ color: "#EF9A9A", fontFamily: "'Baloo 2', sans-serif", fontWeight: 600 }}>
+            <div style={{ color: "var(--cef9a9a)", fontFamily: "'Baloo 2', sans-serif", fontWeight: 600 }}>
               Mot de passe incorrect
             </div>
           )}
@@ -224,7 +224,7 @@ export default function SuperAdmin() {
             style={{
               padding: "0.9rem 1.2rem",
               borderRadius: "0.75rem",
-              background: msg.type === "ok" ? "oklch(0.25 0.08 145)" : "oklch(0.25 0.08 25)",
+              background: msg.type === "ok" ? "var(--k25-8-145)" : "var(--k25-8-25)",
               color: msg.type === "ok" ? "#A5D6A7" : "#EF9A9A",
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 700,
@@ -258,8 +258,8 @@ export default function SuperAdmin() {
             </div>
           </div>
           {nouveauSlug && (
-            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, color: "oklch(0.65 0.02 240)", fontSize: "0.9rem" }}>
-              URL générée : <strong style={{ color: "#FFD600" }}>/f/{nouveauSlug}</strong>
+            <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, color: "var(--n65)", fontSize: "0.9rem" }}>
+              URL générée : <strong style={{ color: "var(--cffd600)" }}>/f/{nouveauSlug}</strong>
             </div>
           )}
           <button onClick={handleCreate} disabled={creating} style={styles.btnPrimary}>
@@ -270,14 +270,14 @@ export default function SuperAdmin() {
         {/* Liste des foyers */}
         <div style={styles.card}>
           <h2 style={styles.h2}><Ic n="home" /> Foyers existants</h2>
-          {loading && <div style={{ color: "oklch(0.65 0.02 240)", fontFamily: "'Baloo 2', sans-serif" }}><Ic n="loader" /> Chargement...</div>}
+          {loading && <div style={{ color: "var(--n65)", fontFamily: "'Baloo 2', sans-serif" }}><Ic n="loader" /> Chargement...</div>}
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
             {foyers.map(f => (
               <div key={f.id} style={{ ...styles.foyerRow, opacity: f.actif ? 1 : 0.6 }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                    <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.1rem", color: "#fff" }}>
+                    <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.1rem", color: "var(--text)" }}>
                       {f.nom}
                     </div>
                     {!f.actif && (
@@ -286,8 +286,8 @@ export default function SuperAdmin() {
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 700,
                           fontSize: "0.7rem",
-                          color: "#FFB74D",
-                          background: "oklch(0.25 0.08 60)",
+                          color: "var(--cffb74d)",
+                          background: "var(--k25-8-60)",
                           padding: "0.15rem 0.5rem",
                           borderRadius: "0.4rem",
                         }}
@@ -296,11 +296,11 @@ export default function SuperAdmin() {
                       </span>
                     )}
                   </div>
-                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.85rem", color: "oklch(0.60 0.02 240)" }}>
+                  <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.85rem", color: "var(--n60)" }}>
                     /f/{f.slug} • {f.nbResidents} résident{f.nbResidents !== 1 ? "s" : ""} • {f.nbEducateurs} éducateur{f.nbEducateurs !== 1 ? "s" : ""}
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginTop: "0.3rem" }}>
-                    <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.60 0.02 240)" }}>
+                    <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "var(--n60)" }}>
                       <Ic n="lock" /> PIN :
                     </span>
                     <span
@@ -308,7 +308,7 @@ export default function SuperAdmin() {
                         fontFamily: "monospace",
                         fontWeight: 700,
                         fontSize: "0.95rem",
-                        color: "#FFD600",
+                        color: "var(--cffd600)",
                         letterSpacing: "0.15em",
                         minWidth: "4ch",
                       }}
@@ -349,7 +349,7 @@ export default function SuperAdmin() {
             ))}
 
             {!loading && foyers.length === 0 && (
-              <div style={{ textAlign: "center", color: "oklch(0.55 0.02 240)", fontFamily: "'Baloo 2', sans-serif", padding: "1.5rem" }}>
+              <div style={{ textAlign: "center", color: "var(--n55)", fontFamily: "'Baloo 2', sans-serif", padding: "1.5rem" }}>
                 Aucun foyer pour le moment.
               </div>
             )}
@@ -363,8 +363,8 @@ export default function SuperAdmin() {
           <div style={styles.modalCard}>
             <div style={{ fontSize: "2.5rem" }}><Ic n="alert" /></div>
             <h2 style={{ ...styles.h2, textAlign: "center" }}>Supprimer ce foyer ?</h2>
-            <p style={{ fontFamily: "'Baloo 2', sans-serif", color: "oklch(0.70 0.02 240)", textAlign: "center" }}>
-              Toutes les données de <strong style={{ color: "#fff" }}>{confirmDelete.nom}</strong> (résidents, éducateurs, activités, menus...) seront définitivement supprimées. Cette action est irréversible.
+            <p style={{ fontFamily: "'Baloo 2', sans-serif", color: "var(--n70)", textAlign: "center" }}>
+              Toutes les données de <strong style={{ color: "var(--text)" }}>{confirmDelete.nom}</strong> (résidents, éducateurs, activités, menus...) seront définitivement supprimées. Cette action est irréversible.
             </p>
             <div style={{ display: "flex", gap: "1rem", width: "100%" }}>
               <button onClick={() => setConfirmDelete(null)} style={{ ...styles.btnSecondary, flex: 1 }}>
@@ -388,15 +388,15 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    background: "oklch(0.13 0.04 240)",
+    background: "var(--n13)",
   },
   loginCard: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
     gap: "1rem",
-    background: "oklch(0.18 0.04 240)",
-    border: "2px solid oklch(0.30 0.04 240)",
+    background: "var(--n18)",
+    border: "2px solid var(--n30)",
     borderRadius: "1.5rem",
     padding: "3rem",
     minWidth: 340,
@@ -405,7 +405,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 800,
     fontSize: "1.6rem",
-    color: "#FFD600",
+    color: "var(--cffd600)",
     margin: 0,
     textAlign: "center",
   },
@@ -413,29 +413,29 @@ const styles: Record<string, React.CSSProperties> = {
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 800,
     fontSize: "1.2rem",
-    color: "#FFD600",
+    color: "var(--cffd600)",
     margin: 0,
   },
   subtitle: {
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 600,
-    color: "oklch(0.60 0.02 240)",
+    color: "var(--n60)",
     margin: 0,
   },
   label: {
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 700,
     fontSize: "0.85rem",
-    color: "oklch(0.65 0.02 240)",
+    color: "var(--n65)",
   },
   input: {
     fontFamily: "'Baloo 2', sans-serif",
     fontSize: "1rem",
     padding: "0.8rem 1rem",
     borderRadius: "0.6rem",
-    border: "2px solid oklch(0.32 0.04 240)",
-    background: "oklch(0.15 0.04 240)",
-    color: "#fff",
+    border: "2px solid var(--n32)",
+    background: "var(--n15)",
+    color: "var(--text)",
     width: "100%",
   },
   btnPrimary: {
@@ -453,9 +453,9 @@ const styles: Record<string, React.CSSProperties> = {
     fontFamily: "'Baloo 2', sans-serif",
     fontWeight: 700,
     fontSize: "0.9rem",
-    background: "oklch(0.22 0.04 240)",
-    color: "#fff",
-    border: "2px solid oklch(0.32 0.04 240)",
+    background: "var(--n22)",
+    color: "var(--text)",
+    border: "2px solid var(--n32)",
     borderRadius: "0.6rem",
     padding: "0.6rem 1.1rem",
     cursor: "pointer",
@@ -472,8 +472,8 @@ const styles: Record<string, React.CSSProperties> = {
     cursor: "pointer",
   },
   card: {
-    background: "oklch(0.16 0.04 240)",
-    border: "2px solid oklch(0.28 0.04 240)",
+    background: "var(--n16)",
+    border: "2px solid var(--n28)",
     borderRadius: "1rem",
     padding: "1.5rem",
     display: "flex",
@@ -484,8 +484,8 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     alignItems: "center",
     gap: "0.8rem",
-    background: "oklch(0.20 0.04 240)",
-    border: "1px solid oklch(0.30 0.04 240)",
+    background: "var(--n20)",
+    border: "1px solid var(--n30)",
     borderRadius: "0.75rem",
     padding: "0.9rem 1.1rem",
   },
@@ -503,8 +503,8 @@ const styles: Record<string, React.CSSProperties> = {
     flexDirection: "column",
     alignItems: "center",
     gap: "1rem",
-    background: "oklch(0.18 0.04 240)",
-    border: "2px solid oklch(0.30 0.04 240)",
+    background: "var(--n18)",
+    border: "2px solid var(--n30)",
     borderRadius: "1.5rem",
     padding: "2.5rem",
     maxWidth: 420,
