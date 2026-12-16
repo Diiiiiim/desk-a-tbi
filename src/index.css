@@ -229,3 +229,16 @@ html.kiosk-mode textarea {
   user-select: text;
   -webkit-user-select: text;
 }
+
+/* Squircles : coins superellipse sur tous les éléments (Chrome/Edge 139+, repli sur arrondi classique ailleurs).
+   Les formes rondes (border-radius 50 %) restent de vrais cercles. */
+*, *::before, *::after {
+  corner-shape: squircle;
+}
+[style*="border-radius: 50%"],
+[style*="border-radius:50%"],
+.rounded-full,
+.rounded-full::before,
+.rounded-full::after {
+  corner-shape: round;
+}
