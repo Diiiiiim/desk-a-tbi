@@ -77,8 +77,8 @@ export default function Communication() {
         <div
           style={{
             display: "flex",
-            gap: "clamp(1rem, 3vh, 2rem)",
-            padding: "clamp(0.6rem, 2vh, 2rem)",
+            gap: "clamp(1rem, 3vh, 4rem)",
+            padding: "clamp(0.6rem, 2vh, 4rem)",
             justifyContent: "center",
             borderBottom: "2px solid oklch(0.35 0.04 240)",
           }}
@@ -90,10 +90,10 @@ export default function Communication() {
               color: activeTab === "aimerais" ? "#0D1B2A" : "#fff",
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 800,
-              fontSize: "clamp(1.2rem, 3.2vh, 1.8rem)",
+              fontSize: "clamp(1.2rem, 3.4vh, 4rem)",
               border: "none",
               borderRadius: "1rem",
-              padding: "clamp(0.6rem, 2vh, 1.5rem) clamp(1.5rem, 4vh, 3rem)",
+              padding: "clamp(0.6rem, 2vh, 3rem) clamp(1.5rem, 4vh, 6rem)",
               cursor: "pointer",
               transition: "all 120ms ease-out",
               minWidth: "300px",
@@ -115,10 +115,10 @@ export default function Communication() {
               color: "#fff",
               fontFamily: "'Baloo 2', sans-serif",
               fontWeight: 800,
-              fontSize: "clamp(1.2rem, 3.2vh, 1.8rem)",
+              fontSize: "clamp(1.2rem, 3.4vh, 4rem)",
               border: "none",
               borderRadius: "1rem",
-              padding: "clamp(0.6rem, 2vh, 1.5rem) clamp(1.5rem, 4vh, 3rem)",
+              padding: "clamp(0.6rem, 2vh, 3rem) clamp(1.5rem, 4vh, 6rem)",
               cursor: "pointer",
               transition: "all 120ms ease-out",
               minWidth: "300px",
@@ -144,20 +144,20 @@ export default function Communication() {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "flex-start",
-            padding: "clamp(0.6rem, 2vh, 2rem)",
+            padding: "clamp(0.6rem, 2vh, 4rem)",
             overflow: "auto",
             minHeight: 0,
           }}
         >
           {activeTab === "aimerais" ? (
-            <div style={{ width: "100%", maxWidth: "1000px", margin: "auto 0" }}>
+            <div style={{ width: "100%", maxWidth: "min(2200px, 94vw)", margin: "auto 0" }}>
               <div
                 style={{
                   fontFamily: "'Baloo 2', sans-serif",
                   fontWeight: 800,
-                  fontSize: "clamp(1.6rem, 4.5vh, 2.5rem)",
+                  fontSize: "clamp(1.6rem, 4.5vh, 5rem)",
                   color: "#FFD600",
-                  marginBottom: "clamp(0.6rem, 2.5vh, 3rem)",
+                  marginBottom: "clamp(0.6rem, 2.5vh, 5rem)",
                   textAlign: "center",
                 }}
               >
@@ -166,8 +166,8 @@ export default function Communication() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                  gap: "clamp(0.7rem, 2vh, 1.5rem)",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(clamp(160px, 24vh, 440px), 1fr))",
+                  gap: "clamp(0.7rem, 2vh, 3rem)",
                 }}
               >
                 {AIMERAIS_CHOICES.map(choice => (
@@ -181,10 +181,10 @@ export default function Communication() {
                       color: selectedChoice === choice.label ? "#0D1B2A" : "#fff",
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 700,
-                      fontSize: "clamp(1rem, 2.4vh, 1.3rem)",
+                      fontSize: "clamp(1rem, 2.6vh, 3rem)",
                       border: "2px solid oklch(0.35 0.04 240)",
                       borderRadius: "1.2rem",
-                      padding: "clamp(0.7rem, 2.6vh, 2rem) 1rem",
+                      padding: "clamp(0.7rem, 2.6vh, 4rem) 1rem",
                       cursor: "pointer",
                       transition: "all 120ms ease-out",
                       textTransform: "capitalize",
@@ -194,7 +194,7 @@ export default function Communication() {
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",
-                      gap: "clamp(0.3rem, 1vh, 0.8rem)",
+                      gap: "clamp(0.3rem, 1vh, 1.6rem)",
                     }}
                     onPointerDown={e => {
                       (e.currentTarget as HTMLButtonElement).style.transform = "scale(0.95)";
@@ -203,21 +203,21 @@ export default function Communication() {
                       (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
                     }}
                   >
-                    <span style={{ fontSize: "clamp(1.8rem, 5vh, 2.5rem)", lineHeight: 1.1 }}>{choice.emoji}</span>
+                    <span style={{ fontSize: "clamp(1.8rem, 5.5vh, 6rem)", lineHeight: 1.1 }}>{choice.emoji}</span>
                     <span>{choice.label}</span>
                   </button>
                 ))}
               </div>
             </div>
           ) : (
-            <div style={{ width: "100%", maxWidth: "1000px", margin: "auto 0" }}>
+            <div style={{ width: "100%", maxWidth: "min(2200px, 94vw)", margin: "auto 0" }}>
               <div
                 style={{
                   fontFamily: "'Baloo 2', sans-serif",
                   fontWeight: 800,
-                  fontSize: "clamp(1.6rem, 4.5vh, 2.5rem)",
+                  fontSize: "clamp(1.6rem, 4.5vh, 5rem)",
                   color: "#FF6B6B",
-                  marginBottom: "clamp(0.6rem, 2.5vh, 3rem)",
+                  marginBottom: "clamp(0.6rem, 2.5vh, 5rem)",
                   textAlign: "center",
                 }}
               >
@@ -226,8 +226,8 @@ export default function Communication() {
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                  gap: "clamp(0.7rem, 2vh, 1.5rem)",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(clamp(160px, 24vh, 440px), 1fr))",
+                  gap: "clamp(0.7rem, 2vh, 3rem)",
                 }}
               >
                 {MAL_CHOICES.map(choice => (
@@ -241,10 +241,10 @@ export default function Communication() {
                       color: "#fff",
                       fontFamily: "'Baloo 2', sans-serif",
                       fontWeight: 700,
-                      fontSize: "clamp(1rem, 2.4vh, 1.3rem)",
+                      fontSize: "clamp(1rem, 2.6vh, 3rem)",
                       border: "2px solid oklch(0.35 0.04 240)",
                       borderRadius: "1.2rem",
-                      padding: "clamp(0.7rem, 2.6vh, 2rem) 1rem",
+                      padding: "clamp(0.7rem, 2.6vh, 4rem) 1rem",
                       cursor: "pointer",
                       transition: "all 120ms ease-out",
                       textTransform: "capitalize",
@@ -254,7 +254,7 @@ export default function Communication() {
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",
-                      gap: "clamp(0.3rem, 1vh, 0.8rem)",
+                      gap: "clamp(0.3rem, 1vh, 1.6rem)",
                     }}
                     onPointerDown={e => {
                       (e.currentTarget as HTMLButtonElement).style.transform = "scale(0.95)";
@@ -263,7 +263,7 @@ export default function Communication() {
                       (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
                     }}
                   >
-                    <span style={{ fontSize: "clamp(1.8rem, 5vh, 2.5rem)", lineHeight: 1.1 }}>{choice.emoji}</span>
+                    <span style={{ fontSize: "clamp(1.8rem, 5.5vh, 6rem)", lineHeight: 1.1 }}>{choice.emoji}</span>
                     <span>{choice.label}</span>
                   </button>
                 ))}

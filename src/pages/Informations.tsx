@@ -294,7 +294,7 @@ export default function Informations() {
               style={{
                 flex: 1,
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+                gridTemplateColumns: "repeat(auto-fill, minmax(clamp(300px, 30vh, 640px), 1fr))",
                 gap: "1.5rem",
                 gridAutoRows: "max-content",
                 alignContent: "start",
@@ -338,7 +338,7 @@ export default function Informations() {
                         alt={evt.titre}
                         style={{
                           width: "100%",
-                          height: 160,
+                          height: "clamp(160px, 20vh, 400px)",
                           flexShrink: 0,
                           objectFit: "cover",
                           borderRadius: "0.75rem",
@@ -355,7 +355,7 @@ export default function Informations() {
                       style={{
                         fontFamily: "'Baloo 2', sans-serif",
                         fontWeight: 800,
-                        fontSize: "1.3rem",
+                        fontSize: "clamp(1.3rem, 3vh, 3rem)",
                         color: "#FFD600",
                       }}
                     >
@@ -386,7 +386,7 @@ export default function Informations() {
                         style={{
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 500,
-                          fontSize: "0.95rem",
+                          fontSize: "clamp(0.95rem, 2.2vh, 2rem)",
                           color: "#fff",
                           margin: 0,
                           lineHeight: 1.5,
