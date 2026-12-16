@@ -296,6 +296,8 @@ export default function Informations() {
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
                 gap: "1.5rem",
+                gridAutoRows: "max-content",
+                alignContent: "start",
                 overflowY: "auto",
                 paddingRight: "0.5rem",
               }}
@@ -337,6 +339,7 @@ export default function Informations() {
                         style={{
                           width: "100%",
                           height: 160,
+                          flexShrink: 0,
                           objectFit: "cover",
                           borderRadius: "0.75rem",
                           marginTop: "-0.5rem",
