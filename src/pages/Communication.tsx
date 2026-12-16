@@ -8,6 +8,7 @@ import { useState } from "react";
 import CommunicationBar from "@/components/CommunicationBar";
 import KiosqueHeader from "@/components/KiosqueHeader";
 
+import Ic from "@/components/Ic";
 type SubTab = "aimerais" | "mal";
 
 const AIMERAIS_CHOICES = [
@@ -70,7 +71,7 @@ export default function Communication() {
     >
       <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-        <KiosqueHeader title="💬 Communication" showBack />
+        <KiosqueHeader title={<><Ic n="message" /> Communication</>} showBack />
 
         {/* Sous-onglets agrandis et centrés */}
         <div
@@ -105,7 +106,7 @@ export default function Communication() {
               (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
             }}
           >
-            ✨ J'aimerais...
+            <Ic n="sparkles" /> J'aimerais...
           </button>
           <button
             onClick={() => setActiveTab("mal")}
@@ -130,7 +131,7 @@ export default function Communication() {
               (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
             }}
           >
-            🤕 J'ai mal...
+            J'ai mal...
           </button>
         </div>
 

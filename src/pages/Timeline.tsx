@@ -9,6 +9,7 @@ import CommunicationBar from "@/components/CommunicationBar";
 import KiosqueHeader from "@/components/KiosqueHeader";
 import { useData } from "@/contexts/DataContext";
 
+import Ic from "@/components/Ic";
 function heureEnMinutes(heure: string): number {
   const [h, m] = heure.split(":").map(Number);
   return h * 60 + (m || 0);
@@ -79,7 +80,7 @@ export default function Timeline() {
     >
       <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-        <KiosqueHeader title="🕐 Ma journée" showBack />
+        <KiosqueHeader title={<><Ic n="clock" /> Ma journée</>} showBack />
 
         <main
           className="page-enter"
@@ -103,7 +104,7 @@ export default function Timeline() {
               color: "#FFD600",
             }}
           >
-            🕐 {heureActuelle}
+            <Ic n="clock" /> {heureActuelle}
           </div>
 
           {moments.length === 0 ? (
@@ -227,12 +228,12 @@ export default function Timeline() {
                                   fontSize: "1.6rem",
                                 }}
                               >
-                                ✅
+                                <Ic n="check" />
                               </div>
                             )}
                           </>
                         ) : (
-                          isPast ? "✅" : m.emoji
+                          isPast ? <Ic n="check" size="1.2em" /> : m.emoji
                         )}
                       </div>
 
@@ -277,7 +278,7 @@ export default function Timeline() {
                             borderRadius: "1.2rem",
                           }}
                         >
-                          ✨ Maintenant
+                          <Ic n="sparkles" /> Maintenant
                         </div>
                       )}
                     </div>

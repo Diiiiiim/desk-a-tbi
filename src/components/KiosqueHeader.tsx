@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { useData } from "@/contexts/DataContext";
 
+import Ic from "@/components/Ic";
 const JOURS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
 const MOIS = [
   "janvier", "février", "mars", "avril", "mai", "juin",
@@ -18,7 +19,7 @@ function formatDate(d: Date): string {
 }
 
 interface KiosqueHeaderProps {
-  title?: string;
+  title?: React.ReactNode;
   showBack?: boolean;
 }
 
@@ -77,7 +78,7 @@ export default function KiosqueHeader({ title, showBack = false }: KiosqueHeader
           (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
         }}
       >
-        {showBack ? "← Accueil" : "🔄 Actualiser"}
+        {showBack ? <><Ic n="arrowleft" /> Accueil</> : <><Ic n="refresh" /> Actualiser</>}
       </button>
 
       {/* Titre central */}
@@ -103,7 +104,7 @@ export default function KiosqueHeader({ title, showBack = false }: KiosqueHeader
               color: "#FFD600",
             }}
           >
-            🏠 {data.nomFoyer}
+            <Ic n="home" /> {data.nomFoyer}
           </span>
         )}
       </div>
@@ -119,7 +120,7 @@ export default function KiosqueHeader({ title, showBack = false }: KiosqueHeader
           color: "oklch(0.85 0.02 240)",
         }}
       >
-        📅 {dateStr}
+        <Ic n="calendar" /> {dateStr}
       </div>
     </header>
   );

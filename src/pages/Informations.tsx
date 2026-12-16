@@ -10,6 +10,7 @@ import PhotoCircle from "@/components/PhotoCircle";
 import { useData } from "@/contexts/DataContext";
 import type { Evenement } from "@/contexts/DataContext";
 
+import Ic from "@/components/Ic";
 function formatDateFR(dateStr: string): string {
   const d = new Date(dateStr + "T00:00:00");
   const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
@@ -96,7 +97,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
           }}
           title="Fermer"
         >
-          ✕
+          <Ic n="x" />
         </button>
 
         {/* Photo en grand */}
@@ -143,7 +144,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
             width: "fit-content",
           }}
         >
-          📅 {formatDateFR(evenement.date)}
+          <Ic n="calendar" /> {formatDateFR(evenement.date)}
         </div>
 
         {/* Description */}
@@ -176,7 +177,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
                 letterSpacing: "0.05em",
               }}
             >
-              👤 Participants ({residents.length})
+              <Ic n="user" /> Participants ({residents.length})
             </div>
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               {residents.map(r => (
@@ -205,7 +206,7 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
                 letterSpacing: "0.05em",
               }}
             >
-              👥 Encadrants ({educateurs.length})
+              <Ic n="users" /> Encadrants ({educateurs.length})
             </div>
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               {educateurs.map(e => (
@@ -373,7 +374,7 @@ export default function Informations() {
                         width: "fit-content",
                       }}
                     >
-                      📅 {formatDateFR(evt.date)}
+                      <Ic n="calendar" /> {formatDateFR(evt.date)}
                     </div>
 
                     {/* Description */}
@@ -406,7 +407,7 @@ export default function Informations() {
                             marginBottom: "0.4rem",
                           }}
                         >
-                          👤 Participants
+                          <Ic n="user" /> Participants
                         </div>
                         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                           {residents.map(r => (
@@ -447,7 +448,7 @@ export default function Informations() {
                             marginBottom: "0.4rem",
                           }}
                         >
-                          👥 Encadrants
+                          <Ic n="users" /> Encadrants
                         </div>
                         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                           {educateurs.map(e => (

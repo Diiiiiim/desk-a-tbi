@@ -1,6 +1,8 @@
+
 /**
  * FoyerNotFound — Slug d'URL ne correspondant à aucun foyer
  */
+import Ic from "@/components/Ic";
 interface FoyerNotFoundProps {
   slug: string;
 }
@@ -21,7 +23,7 @@ export default function FoyerNotFound({ slug }: FoyerNotFoundProps) {
         textAlign: "center",
       }}
     >
-      <div style={{ fontSize: "4rem" }}>🔍</div>
+      <div style={{ fontSize: "4rem" }}><Ic n="search" /></div>
       <h1
         style={{
           fontFamily: "'Baloo 2', sans-serif",
@@ -56,7 +58,7 @@ export default function FoyerNotFound({ slug }: FoyerNotFoundProps) {
           textDecoration: "none",
         }}
       >
-        ← Voir tous les foyers
+        <Ic n="arrowleft" /> Voir tous les foyers
       </a>
     </div>
   );

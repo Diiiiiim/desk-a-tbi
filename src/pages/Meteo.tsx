@@ -10,6 +10,7 @@ import KiosqueHeader from "@/components/KiosqueHeader";
 import { supabase } from "@/lib/supabase";
 import { useFoyer } from "@/contexts/FoyerContext";
 
+import Ic from "@/components/Ic";
 interface HourlyForecast {
   time: string;
   temperature: number;
@@ -30,16 +31,16 @@ interface MeteoData {
 }
 
 function getWeatherDescription(code: number): { description: string; icon: string } {
-  if (code === 0) return { description: "Ciel dégagé", icon: "☀️" };
-  if (code === 1 || code === 2) return { description: "Partiellement nuageux", icon: "⛅" };
-  if (code === 3) return { description: "Nuageux", icon: "☁️" };
-  if (code === 45 || code === 48) return { description: "Brumeux", icon: "🌫️" };
-  if (code === 51 || code === 53 || code === 55) return { description: "Légère pluie", icon: "🌧️" };
-  if (code === 61 || code === 63 || code === 65) return { description: "Pluie", icon: "🌧️" };
-  if (code === 71 || code === 73 || code === 75) return { description: "Neige", icon: "❄️" };
-  if (code === 80 || code === 81 || code === 82) return { description: "Averses", icon: "⛈️" };
-  if (code === 95 || code === 96 || code === 99) return { description: "Orage", icon: "⛈️" };
-  return { description: "Inconnu", icon: "🌤️" };
+  if (code === 0) return { description: "Ciel dégagé", icon: "sun" };
+  if (code === 1 || code === 2) return { description: "Partiellement nuageux", icon: "cloudsun" };
+  if (code === 3) return { description: "Nuageux", icon: "cloud" };
+  if (code === 45 || code === 48) return { description: "Brumeux", icon: "cloudfog" };
+  if (code === 51 || code === 53 || code === 55) return { description: "Légère pluie", icon: "cloudrain" };
+  if (code === 61 || code === 63 || code === 65) return { description: "Pluie", icon: "cloudrain" };
+  if (code === 71 || code === 73 || code === 75) return { description: "Neige", icon: "snowflake" };
+  if (code === 80 || code === 81 || code === 82) return { description: "Averses", icon: "cloudlightning" };
+  if (code === 95 || code === 96 || code === 99) return { description: "Orage", icon: "cloudlightning" };
+  return { description: "Inconnu", icon: "cloudsun" };
 }
 
 export default function Meteo() {
@@ -135,7 +136,7 @@ export default function Meteo() {
     >
       <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-        <KiosqueHeader title={`🌤️ Météo — ${ville}`} showBack />
+        <KiosqueHeader title={<><Ic n="cloudsun" /> Météo — {ville}</>} showBack />
 
         <main
           className="page-enter"
@@ -147,13 +148,13 @@ export default function Meteo() {
         >
           {loading && (
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.4rem", color: "oklch(0.65 0.02 240)" }}>
-              ⏳ Chargement de la météo...
+              <Ic n="loader" /> Chargement de la météo...
             </div>
           )}
 
           {error && (
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#FF6B6B", textAlign: "center" }}>
-              ⚠️ {error}
+              <Ic n="alert" /> {error}
             </div>
           )}
 
@@ -161,13 +162,13 @@ export default function Meteo() {
             <>
               <div style={{ width: "100%", maxWidth: "1200px", flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "1rem" }}>
                 <h3 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.8rem", color: "#FFD600", margin: 0 }}>
-                  📅 Prévisions horaires
+                  <Ic n="calendar" /> Prévisions horaires
                 </h3>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "1rem", width: "100%" }}>
                   {meteo.hourly.map((slot, idx) => (
                     <div key={idx} className="kiosque-card" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.8rem", padding: "1.2rem" }}>
                       <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#FFD600" }}>{slot.time}</div>
-                      <div style={{ fontSize: "2.8rem" }}>{slot.icon}</div>
+                      <div style={{ fontSize: "2.8rem" }}><Ic n={slot.icon} /></div>
                       <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.4rem", color: "#FFD600" }}>{slot.temperature}°C</div>
                       <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "oklch(0.75 0.02 240)", textAlign: "center" }}>{slot.description}</div>
                     </div>
@@ -177,27 +178,27 @@ export default function Meteo() {
 
               <div style={{ width: "100%", maxWidth: "1200px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "1rem", padding: "1rem", background: "oklch(0.15 0.04 240)", borderRadius: "1rem", borderTop: "2px solid oklch(0.35 0.04 240)" }}>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
-                  <div style={{ fontSize: "2.5rem" }}>{meteo.icon}</div>
+                  <div style={{ fontSize: "2.5rem" }}><Ic n={meteo.icon} /></div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Actuel</div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.temperature}°C</div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
-                  <div style={{ fontSize: "2rem" }}>🌡️</div>
+                  <div style={{ fontSize: "2rem" }}><Ic n="thermometer" /></div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Températures</div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.tempMin}° → {meteo.tempMax}°</div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
-                  <div style={{ fontSize: "2rem" }}>💧</div>
+                  <div style={{ fontSize: "2rem" }}><Ic n="droplets" /></div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Humidité</div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.humidity}%</div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
-                  <div style={{ fontSize: "2rem" }}>💨</div>
+                  <div style={{ fontSize: "2rem" }}><Ic n="wind" /></div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Vent</div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.windSpeed} km/h</div>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
-                  <div style={{ fontSize: "2rem" }}>🌧️</div>
+                  <div style={{ fontSize: "2rem" }}><Ic n="cloudrain" /></div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.65 0.02 240)", textTransform: "uppercase" }}>Pluie</div>
                   <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600" }}>{meteo.precipitation.toFixed(1)} mm</div>
                 </div>

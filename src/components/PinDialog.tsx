@@ -6,6 +6,7 @@ import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useFoyer } from "@/contexts/FoyerContext";
 
+import Ic from "@/components/Ic";
 interface PinDialogProps {
   onSuccess: () => void;
   onCancel: () => void;
@@ -112,7 +113,7 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
         `}</style>
 
         <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.6rem", color: "#FFD600" }}>
-          🔐 Code PIN
+          <Ic n="lock" /> Code PIN
         </div>
 
         {/* Indicateur de saisie — jusqu'à 8 chiffres */}
@@ -176,7 +177,7 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
               cursor: checking ? "wait" : "pointer",
             }}
           >
-            {checking ? "⏳ Vérification..." : "✅ Valider"}
+            {checking ? <><Ic n="loader" /> Vérification...</> : <><Ic n="check" /> Valider</>}
           </button>
         )}
 
@@ -194,7 +195,7 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
               cursor: "pointer",
             }}
           >
-            ⌫ Effacer
+            <Ic n="delete" /> Effacer
           </button>
           <button
             onClick={onCancel}
@@ -208,7 +209,7 @@ export default function PinDialog({ onSuccess, onCancel }: PinDialogProps) {
               cursor: "pointer",
             }}
           >
-            ✕ Annuler
+            <Ic n="x" /> Annuler
           </button>
         </div>
       </div>

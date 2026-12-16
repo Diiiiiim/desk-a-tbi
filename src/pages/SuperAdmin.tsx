@@ -11,6 +11,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
+import Ic, { MsgText } from "@/components/Ic";
 const SUPER_ADMIN_PASSWORD = import.meta.env.VITE_SUPER_ADMIN_PASSWORD || "";
 
 interface FoyerRow {
@@ -181,7 +182,7 @@ export default function SuperAdmin() {
     return (
       <div style={styles.page}>
         <div style={styles.loginCard}>
-          <div style={{ fontSize: "3rem" }}>🔑</div>
+          <div style={{ fontSize: "3rem" }}><Ic n="key" /></div>
           <h1 style={styles.h1}>Super Admin</h1>
           <p style={styles.subtitle}>Accès réservé — Desk-A</p>
           <input
@@ -212,10 +213,10 @@ export default function SuperAdmin() {
       <div style={{ maxWidth: 1000, width: "100%", margin: "0 auto", display: "flex", flexDirection: "column", gap: "2rem" }}>
         <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
-            <h1 style={{ ...styles.h1, textAlign: "left" }}>🔑 Super Admin — Desk-A</h1>
+            <h1 style={{ ...styles.h1, textAlign: "left" }}><Ic n="key" /> Super Admin — Desk-A</h1>
             <p style={styles.subtitle}>{foyers.length} foyer{foyers.length !== 1 ? "s" : ""} actif{foyers.length !== 1 ? "s" : ""}</p>
           </div>
-          <button onClick={loadFoyers} style={styles.btnSecondary}>🔄 Rafraîchir</button>
+          <button onClick={loadFoyers} style={styles.btnSecondary}><Ic n="refresh" /> Rafraîchir</button>
         </header>
 
         {msg && (
@@ -229,13 +230,13 @@ export default function SuperAdmin() {
               fontWeight: 700,
             }}
           >
-            {msg.text}
+            <MsgText text={msg.text} />
           </div>
         )}
 
         {/* Formulaire de création */}
         <div style={styles.card}>
-          <h2 style={styles.h2}>➕ Créer un nouveau foyer</h2>
+          <h2 style={styles.h2}><Ic n="plus" /> Créer un nouveau foyer</h2>
           <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <div style={{ flex: "2 1 240px", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
               <label style={styles.label}>Nom du foyer</label>
@@ -262,14 +263,14 @@ export default function SuperAdmin() {
             </div>
           )}
           <button onClick={handleCreate} disabled={creating} style={styles.btnPrimary}>
-            {creating ? "⏳ Création..." : "✅ Créer le foyer"}
+            {creating ? <><Ic n="loader" /> Création...</> : <><Ic n="check" /> Créer le foyer</>}
           </button>
         </div>
 
         {/* Liste des foyers */}
         <div style={styles.card}>
-          <h2 style={styles.h2}>🏠 Foyers existants</h2>
-          {loading && <div style={{ color: "oklch(0.65 0.02 240)", fontFamily: "'Baloo 2', sans-serif" }}>⏳ Chargement...</div>}
+          <h2 style={styles.h2}><Ic n="home" /> Foyers existants</h2>
+          {loading && <div style={{ color: "oklch(0.65 0.02 240)", fontFamily: "'Baloo 2', sans-serif" }}><Ic n="loader" /> Chargement...</div>}
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
             {foyers.map(f => (
@@ -291,7 +292,7 @@ export default function SuperAdmin() {
                           borderRadius: "0.4rem",
                         }}
                       >
-                        ⏸️ EN PAUSE
+                        <Ic n="pause" /> EN PAUSE
                       </span>
                     )}
                   </div>
@@ -300,7 +301,7 @@ export default function SuperAdmin() {
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginTop: "0.3rem" }}>
                     <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "oklch(0.60 0.02 240)" }}>
-                      🔐 PIN :
+                      <Ic n="lock" /> PIN :
                     </span>
                     <span
                       style={{
@@ -326,7 +327,7 @@ export default function SuperAdmin() {
                       }}
                       title={visiblePins.has(f.id) ? "Cacher le PIN" : "Afficher le PIN"}
                     >
-                      {visiblePins.has(f.id) ? "🙈" : "👁️"}
+                      {visiblePins.has(f.id) ? <Ic n="eyeoff" /> : <Ic n="eye" />}
                     </button>
                   </div>
                 </div>
@@ -336,13 +337,13 @@ export default function SuperAdmin() {
                   rel="noreferrer"
                   style={{ ...styles.btnSecondary, textDecoration: "none", flexShrink: 0 }}
                 >
-                  👁️ Voir
+                  <Ic n="eye" /> Voir
                 </a>
                 <button onClick={() => togglePause(f)} style={{ ...styles.btnSecondary, flexShrink: 0 }}>
-                  {f.actif ? "⏸️ Pause" : "▶️ Reprendre"}
+                  {f.actif ? <><Ic n="pause" /> Pause</> : <><Ic n="play" /> Reprendre</>}
                 </button>
                 <button onClick={() => setConfirmDelete(f)} style={{ ...styles.btnDanger, flexShrink: 0 }}>
-                  🗑️
+                  <Ic n="trash" />
                 </button>
               </div>
             ))}
@@ -360,7 +361,7 @@ export default function SuperAdmin() {
       {confirmDelete && (
         <div style={styles.modalOverlay}>
           <div style={styles.modalCard}>
-            <div style={{ fontSize: "2.5rem" }}>⚠️</div>
+            <div style={{ fontSize: "2.5rem" }}><Ic n="alert" /></div>
             <h2 style={{ ...styles.h2, textAlign: "center" }}>Supprimer ce foyer ?</h2>
             <p style={{ fontFamily: "'Baloo 2', sans-serif", color: "oklch(0.70 0.02 240)", textAlign: "center" }}>
               Toutes les données de <strong style={{ color: "#fff" }}>{confirmDelete.nom}</strong> (résidents, éducateurs, activités, menus...) seront définitivement supprimées. Cette action est irréversible.
@@ -370,7 +371,7 @@ export default function SuperAdmin() {
                 Annuler
               </button>
               <button onClick={handleDelete} disabled={deleting} style={{ ...styles.btnDanger, flex: 1 }}>
-                {deleting ? "⏳..." : "🗑️ Supprimer"}
+                {deleting ? <Ic n="loader" /> : <><Ic n="trash" /> Supprimer</>}
               </button>
             </div>
           </div>

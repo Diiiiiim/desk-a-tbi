@@ -11,6 +11,7 @@ import PhotoCircle from "@/components/PhotoCircle";
 import { useData, getActivitesDuJour } from "@/contexts/DataContext";
 import type { Activite } from "@/contexts/DataContext";
 
+import Ic from "@/components/Ic";
 interface ActiviteZoomModalProps {
   activite: Activite;
   color: string;
@@ -83,7 +84,7 @@ function ActiviteZoomModal({ activite, color, onClose }: ActiviteZoomModalProps)
           }}
           title="Fermer"
         >
-          ✕
+          <Ic n="x" />
         </button>
 
         {/* Titre + pictogramme */}
@@ -131,7 +132,7 @@ function ActiviteZoomModal({ activite, color, onClose }: ActiviteZoomModalProps)
                 letterSpacing: "0.05em",
               }}
             >
-              👥 Participants ({residents.length})
+              <Ic n="users" /> Participants ({residents.length})
             </div>
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               {residents.map(r => (
@@ -173,7 +174,7 @@ function ActiviteZoomModal({ activite, color, onClose }: ActiviteZoomModalProps)
                 letterSpacing: "0.05em",
               }}
             >
-              👨‍🏫 Éducateurs ({educateurs.length})
+              <Ic n="graduation" /> Éducateurs ({educateurs.length})
             </div>
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               {educateurs.map(e => (
@@ -265,7 +266,7 @@ function ActiviteBloc({
             flexShrink: 0,
           }}
         >
-          🕙 {label}
+          <Ic n="clock" /> {label}
         </div>
 
         {activites.length === 0 ? (
@@ -441,7 +442,9 @@ interface ActivitesProps {
 }
 
 export default function Activites({ horaire }: ActivitesProps) {
-  const label = horaire === "matin" ? "🌅 Activités du matin" : "☀️ Activités de l'après-midi";
+  const label = horaire === "matin"
+    ? <><Ic n="sunrise" /> Activités du matin</>
+    : <><Ic n="sun" /> Activités de l'après-midi</>;
   const color = horaire === "matin" ? "#FFD600" : "#4FC3F7";
   const creneauLabel = horaire === "matin" ? "10h – 12h" : "14h – 16h";
 

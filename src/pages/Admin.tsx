@@ -13,6 +13,7 @@ import { supabase } from "@/lib/supabase";
 import { useKiosk } from "@/contexts/KioskContext";
 import { Lock, Maximize } from "lucide-react";
 
+import Ic, { MsgText } from "@/components/Ic";
 type AdminTab = "residents" | "educateurs" | "activites" | "evenements" | "agenda" | "menus" | "parametres";
 
 // ─── Utilitaire : upload fichier → Supabase Storage (bucket "media") ──────────
@@ -98,13 +99,13 @@ function TabResidents() {
         />
         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
           <button style={styles.btnSecondary} onClick={() => fileRef.current?.click()}>
-            📷 Choisir une photo
+            <Ic n="camera" /> Choisir une photo
           </button>
           <input ref={fileRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handlePhoto} />
           {photo && <img src={photo} alt="preview" style={{ width: 80, height: 80, borderRadius: "50%", objectFit: "cover", alignSelf: "center" }} />}
         </div>
         <button style={styles.btnPrimary} onClick={handleSave}>
-          {editId ? "✅ Enregistrer" : "➕ Ajouter"}
+          {editId ? <><Ic n="check" /> Enregistrer</> : <><Ic n="plus" /> Ajouter</>}
         </button>
         {editId && (
           <button style={styles.btnDanger} onClick={() => { setEditId(null); setPrenom(""); setPhoto(""); }}>
@@ -120,8 +121,8 @@ function TabResidents() {
             <PhotoCircle photo={r.photo} prenom={r.prenom} size={64} />
             <span style={styles.listName}>{r.prenom}</span>
             <div style={{ marginLeft: "auto", display: "flex", gap: "0.5rem" }}>
-              <button style={styles.btnEdit} onClick={() => startEdit(r.id)}>✏️ Modifier</button>
-              <button style={styles.btnDanger} onClick={() => removeResident(r.id)}>🗑️ Supprimer</button>
+              <button style={styles.btnEdit} onClick={() => startEdit(r.id)}><Ic n="pencil" /> Modifier</button>
+              <button style={styles.btnDanger} onClick={() => removeResident(r.id)}><Ic n="trash" /> Supprimer</button>
             </div>
           </div>
         ))}
@@ -174,11 +175,11 @@ function TabEducateurs() {
         <input style={styles.input} placeholder="Prénom" value={prenom} onChange={e => setPrenom(e.target.value)} />
         <input style={styles.input} type="date" placeholder="Date de naissance" value={dateNaissance} onChange={e => setDateNaissance(e.target.value)} />
         <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-          <button style={styles.btnSecondary} onClick={() => fileRef.current?.click()}>📷 Choisir une photo</button>
+          <button style={styles.btnSecondary} onClick={() => fileRef.current?.click()}><Ic n="camera" /> Choisir une photo</button>
           <input ref={fileRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handlePhoto} />
           {photo && <img src={photo} alt="preview" style={{ width: 80, height: 80, borderRadius: "50%", objectFit: "cover", alignSelf: "center" }} />}
         </div>
-        <button style={styles.btnPrimary} onClick={handleSave}>{editId ? "✅ Enregistrer" : "➕ Ajouter"}</button>
+        <button style={styles.btnPrimary} onClick={handleSave}>{editId ? <><Ic n="check" /> Enregistrer</> : <><Ic n="plus" /> Ajouter</>}</button>
         {editId && <button style={styles.btnDanger} onClick={() => { setEditId(null); setPrenom(""); setPhoto(""); }}>Annuler</button>}
       </div>
 
@@ -196,10 +197,10 @@ function TabEducateurs() {
                 marginLeft: "auto",
               }}
             >
-              {e.presentAujourdhui ? "✅ Présent" : "⬜ Absent"}
+              {e.presentAujourdhui ? <><Ic n="check" /> Présent</> : <><Ic n="circle" /> Absent</>}
             </button>
-            <button style={styles.btnEdit} onClick={() => startEdit(e.id)}>✏️</button>
-            <button style={styles.btnDanger} onClick={() => removeEducateur(e.id)}>🗑️</button>
+            <button style={styles.btnEdit} onClick={() => startEdit(e.id)}><Ic n="pencil" /></button>
+            <button style={styles.btnDanger} onClick={() => removeEducateur(e.id)}><Ic n="trash" /></button>
           </div>
         ))}
         {data.educateurs.length === 0 && <EmptyState text="Aucun éducateur enregistré" />}
@@ -240,7 +241,7 @@ function TabActivites() {
   function handleSave() {
     if (!nom.trim()) return;
     if (typeRecurrence === "recurrente" && joursSemaine.length === 0) {
-      alert("⚠️ Sélectionnez au moins un jour pour une activité récurrente");
+      alert("Sélectionnez au moins un jour pour une activité récurrente");
       return;
     }
     const activite: Omit<Activite, "id"> = {
@@ -307,7 +308,7 @@ function TabActivites() {
               style={{ ...styles.btnSecondary, flex: 1, background: horaire === h ? "#1565C0" : "oklch(0.22 0.04 240)", border: `2px solid ${horaire === h ? "#1565C0" : "oklch(0.35 0.04 240)"}` }}
               onClick={() => setHoraire(h)}
             >
-              {h === "matin" ? "🕙 10h–12h" : "🕑 14h–16h"}
+              {h === "matin" ? <><Ic n="clock" /> 10h–12h</> : <><Ic n="clock" /> 14h–16h</>}
             </button>
           ))}
         </div>
@@ -320,13 +321,13 @@ function TabActivites() {
               style={{ ...styles.btnSecondary, flex: 1, background: typeRecurrence === "ponctuelle" ? "#FFD600" : "oklch(0.22 0.04 240)", color: typeRecurrence === "ponctuelle" ? "#0D1B2A" : "#fff", border: `2px solid ${typeRecurrence === "ponctuelle" ? "#FFD600" : "oklch(0.35 0.04 240)"}` }}
               onClick={() => setTypeRecurrence("ponctuelle")}
             >
-              📅 Date précise
+              <Ic n="calendar" /> Date précise
             </button>
             <button
               style={{ ...styles.btnSecondary, flex: 1, background: typeRecurrence === "recurrente" ? "#FFD600" : "oklch(0.22 0.04 240)", color: typeRecurrence === "recurrente" ? "#0D1B2A" : "#fff", border: `2px solid ${typeRecurrence === "recurrente" ? "#FFD600" : "oklch(0.35 0.04 240)"}` }}
               onClick={() => setTypeRecurrence("recurrente")}
             >
-              🔁 Récurrente
+              <Ic n="repeat" /> Récurrente
             </button>
           </div>
         </div>
@@ -353,7 +354,7 @@ function TabActivites() {
           </div>
         )}
 
-        <button style={styles.btnSecondary} onClick={() => fileRef.current?.click()}>🖼️ Pictogramme</button>
+        <button style={styles.btnSecondary} onClick={() => fileRef.current?.click()}><Ic n="image" /> Pictogramme</button>
         <input ref={fileRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handlePicto} />
         {pictogramme && <img src={pictogramme} alt="picto" style={{ width: 70, height: 70, objectFit: "contain", alignSelf: "center", borderRadius: "0.5rem" }} />}
 
@@ -387,7 +388,7 @@ function TabActivites() {
           </div>
         </div>
 
-        <button style={styles.btnPrimary} onClick={handleSave}>{editId ? "✅ Enregistrer" : "➕ Ajouter"}</button>
+        <button style={styles.btnPrimary} onClick={handleSave}>{editId ? <><Ic n="check" /> Enregistrer</> : <><Ic n="plus" /> Ajouter</>}</button>
         {editId && <button style={styles.btnDanger} onClick={() => { setEditId(null); resetForm(); }}>Annuler</button>}
       </div>
 
@@ -401,10 +402,10 @@ function TabActivites() {
                 {a.nom} {!a.actif && <span style={{ fontSize: "0.75rem", color: "#FFB74D" }}>(désactivée)</span>}
               </div>
               <div style={{ fontSize: "0.9rem", color: "oklch(0.65 0.02 240)" }}>
-                {a.horaire === "matin" ? "🕙 10h–12h" : "🕑 14h–16h"} ·{" "}
+                {a.horaire === "matin" ? <><Ic n="clock" /> 10h–12h</> : <><Ic n="clock" /> 14h–16h</>} ·{" "}
                 {a.typeRecurrence === "recurrente"
-                  ? `🔁 ${a.joursSemaine.map(j => j.slice(0, 3)).join(", ")}`
-                  : `📅 ${a.dateActivite}`}
+                  ? <><Ic n="repeat" /> {a.joursSemaine.map(j => j.slice(0, 3)).join(", ")}</>
+                  : <><Ic n="calendar" /> {a.dateActivite}</>}
                 {" · "}{a.residentIds.length} résident(s) · {a.educateurIds.length} éducateur(s)
               </div>
             </div>
@@ -413,11 +414,11 @@ function TabActivites() {
               onClick={() => updateActivite(a.id, { actif: !a.actif })}
               title={a.actif ? "Désactiver" : "Activer"}
             >
-              {a.actif ? "✓" : "✕"}
+              {a.actif ? <Ic n="check" /> : <Ic n="x" />}
             </button>
-            <button style={styles.btnEdit} onClick={() => startEdit(a.id)}>✏️ Modifier</button>
-            <button style={styles.btnSmall} onClick={() => handleClone(a.id)} title="Dupliquer">📋</button>
-            <button style={styles.btnDanger} onClick={() => removeActivite(a.id)}>🗑️</button>
+            <button style={styles.btnEdit} onClick={() => startEdit(a.id)}><Ic n="pencil" /> Modifier</button>
+            <button style={styles.btnSmall} onClick={() => handleClone(a.id)} title="Dupliquer"><Ic n="copy" /></button>
+            <button style={styles.btnDanger} onClick={() => removeActivite(a.id)}><Ic n="trash" /></button>
           </div>
         ))}
         {activitesTriees.length === 0 && <EmptyState text="Aucune activité programmée" />}
@@ -479,7 +480,7 @@ function TabEvenements() {
         <input style={styles.input} type="date" value={date} onChange={e => setDate(e.target.value)} />
         <textarea style={{ ...styles.input, minHeight: 80, fontFamily: "'Baloo 2', sans-serif" }} placeholder="Description" value={description} onChange={e => setDescription(e.target.value)} />
 
-        <button style={styles.btnSecondary} onClick={() => fileRef.current?.click()}>📷 Photo de l'événement</button>
+        <button style={styles.btnSecondary} onClick={() => fileRef.current?.click()}><Ic n="camera" /> Photo de l'événement</button>
         <input ref={fileRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handlePhoto} />
         {photo && <img src={photo} alt="preview" style={{ width: "100%", height: 120, objectFit: "cover", borderRadius: "0.5rem" }} />}
 
@@ -513,7 +514,7 @@ function TabEvenements() {
           </div>
         </div>
 
-        <button style={styles.btnPrimary} onClick={handleSave}>{editId ? "✅ Enregistrer" : "➕ Ajouter"}</button>
+        <button style={styles.btnPrimary} onClick={handleSave}>{editId ? <><Ic n="check" /> Enregistrer</> : <><Ic n="plus" /> Ajouter</>}</button>
         {editId && <button style={styles.btnDanger} onClick={() => { setEditId(null); resetForm(); }}>Annuler</button>}
       </div>
 
@@ -525,11 +526,11 @@ function TabEvenements() {
             <div style={{ flex: 1 }}>
               <div style={styles.listName}>{e.titre}</div>
               <div style={{ fontSize: "0.9rem", color: "oklch(0.65 0.02 240)" }}>
-                📅 {e.date} · {e.residentIds.length} résident(s) · {e.educateurIds.length} éducateur(s)
+                <Ic n="calendar" /> {e.date} · {e.residentIds.length} résident(s) · {e.educateurIds.length} éducateur(s)
               </div>
             </div>
-            <button style={styles.btnEdit} onClick={() => startEdit(e.id)}>✏️ Modifier</button>
-            <button style={styles.btnDanger} onClick={() => removeEvenement(e.id)}>🗑️</button>
+            <button style={styles.btnEdit} onClick={() => startEdit(e.id)}><Ic n="pencil" /> Modifier</button>
+            <button style={styles.btnDanger} onClick={() => removeEvenement(e.id)}><Ic n="trash" /></button>
           </div>
         ))}
         {data.evenements.length === 0 && <EmptyState text="Aucune information programmée" />}
@@ -620,8 +621,8 @@ function TabAgenda() {
             value={categorie}
             onChange={e => setCategorie(e.target.value as "evenement" | "loisir")}
           >
-            <option value="evenement">📅 Événement (avec date)</option>
-            <option value="loisir">🎵 Loisir / Divertissement</option>
+            <option value="evenement">Événement (avec date)</option>
+            <option value="loisir">Loisir / Divertissement</option>
           </select>
         </div>
 
@@ -675,7 +676,7 @@ function TabAgenda() {
           )}
         </div>
 
-        <button style={styles.btnPrimary} onClick={handleSave}>{editId ? "✅ Enregistrer" : "➕ Ajouter"}</button>
+        <button style={styles.btnPrimary} onClick={handleSave}>{editId ? <><Ic n="check" /> Enregistrer</> : <><Ic n="plus" /> Ajouter</>}</button>
         {editId && <button style={styles.btnDanger} onClick={resetForm}>Annuler</button>}
       </div>
 
@@ -704,19 +705,19 @@ function TabAgenda() {
                       borderRadius: "0.4rem",
                     }}
                   >
-                    {ev.categorie === "evenement" ? "📅 Événement" : "🎵 Loisir"}
+                    {ev.categorie === "evenement" ? <><Ic n="calendar" /> Événement</> : <><Ic n="music" /> Loisir</>}
                   </span>
-                  {ev.lienUrl && <span style={{ marginLeft: "0.5rem", fontSize: "0.8rem", color: "#4FC3F7" }}>🔗 lien</span>}
+                  {ev.lienUrl && <span style={{ marginLeft: "0.5rem", fontSize: "0.8rem", color: "#4FC3F7" }}><Ic n="link" /> lien</span>}
                 </div>
                 <div style={{ fontSize: "0.9rem", color: "oklch(0.65 0.02 240)" }}>
                   {ev.categorie === "evenement" && ev.dateDebut && (
-                    <>📅 {ev.dateDebut}{ev.dateFin && ev.dateFin !== ev.dateDebut ? ` → ${ev.dateFin}` : ""}{ev.description && " · "}</>
+                    <><Ic n="calendar" /> {ev.dateDebut}{ev.dateFin && ev.dateFin !== ev.dateDebut ? ` → ${ev.dateFin}` : ""}{ev.description && " · "}</>
                   )}
                   {ev.description}
                 </div>
               </div>
-              <button style={styles.btnEdit} onClick={() => startEdit(ev.id)}>✏️ Modifier</button>
-              <button style={styles.btnDanger} onClick={() => removeAgendaEvenement(ev.id)}>🗑️</button>
+              <button style={styles.btnEdit} onClick={() => startEdit(ev.id)}><Ic n="pencil" /> Modifier</button>
+              <button style={styles.btnDanger} onClick={() => removeAgendaEvenement(ev.id)}><Ic n="trash" /></button>
             </div>
           );
         })}
@@ -769,11 +770,11 @@ function CategorySlot({
         </div>
       )}
       <label htmlFor={inputId} style={{ ...styles.btnSecondary, textAlign: "center", display: "block", cursor: "pointer" }}>
-        📷 {imageUrl ? "Changer" : "Ajouter"}
+        <Ic n="camera" /> {imageUrl ? "Changer" : "Ajouter"}
       </label>
       <input id={inputId} type="file" accept="image/*" style={{ display: "none" }} onChange={handleImg} />
       {optional && imageUrl && (
-        <button style={styles.btnDanger} onClick={() => updateMenu(type, { [field]: "" })}>🗑️ Retirer</button>
+        <button style={styles.btnDanger} onClick={() => updateMenu(type, { [field]: "" })}><Ic n="trash" /> Retirer</button>
       )}
       <textarea
         style={{ ...styles.input, minHeight: "56px", resize: "vertical", fontSize: "0.85rem" }}
@@ -831,8 +832,8 @@ function TabMenus() {
 
   return (
     <div style={{ display: "flex", gap: "1.5rem", height: "100%", overflowY: "auto", flexWrap: "wrap" }}>
-      <MenuSection type="midi" label="🍽️ Menu du midi" menus={data.menus} updateMenu={updateMenu} />
-      <MenuSection type="soir" label="🌙 Menu du soir" menus={data.menus} updateMenu={updateMenu} />
+      <MenuSection type="midi" label="Menu du midi" menus={data.menus} updateMenu={updateMenu} />
+      <MenuSection type="soir" label="Menu du soir" menus={data.menus} updateMenu={updateMenu} />
     </div>
   );
 }
@@ -1090,7 +1091,7 @@ function MomentIconPicker({
 
         {usesPhoto && (
           <button onClick={() => onPhotoChange("")} style={{ ...styles.btnDanger, width: 52, height: 52, padding: 0 }} title="Retirer la photo">
-            ✕
+            <Ic n="x" />
           </button>
         )}
       </div>
@@ -1123,7 +1124,7 @@ function MomentIconPicker({
           e.currentTarget.style.borderColor = "oklch(0.35 0.04 240)";
         }}
       >
-        📷 {usesPhoto ? "Changer la photo" : "Utiliser une photo"}
+        <Ic n="camera" /> {usesPhoto ? "Changer la photo" : "Utiliser une photo"}
       </label>
       <input id={inputId} type="file" accept="image/*" style={{ display: "none" }} onChange={handleUpload} />
     </div>
@@ -1151,7 +1152,7 @@ function TimelineEditor() {
   return (
     <div style={{ ...cardStyle, maxWidth: 640 }}>
       <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
-        🕐 Ligne du temps de la journée
+        <Ic n="clock" /> Ligne du temps de la journée
       </h4>
       <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "oklch(0.60 0.02 240)", margin: 0 }}>
         Définissez les moments clés de la journée (lever, repas, activités...). Affichés sur le widget "Ma journée".
@@ -1189,7 +1190,7 @@ function TimelineEditor() {
                 onClick={() => removeTimelineMoment(m.id)}
                 style={{ ...styles.btnDanger, flexShrink: 0, marginLeft: "auto" }}
               >
-                🗑️
+                <Ic n="trash" />
               </button>
             </div>
             <input
@@ -1222,7 +1223,7 @@ function TimelineEditor() {
         }}
       >
         <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "#A5D6A7" }}>
-          ➕ Nouveau moment
+          <Ic n="plus" /> Nouveau moment
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
           <input
@@ -1247,7 +1248,7 @@ function TimelineEditor() {
           style={{ ...styles.input, width: "100%", padding: "0.7rem", fontSize: "1.05rem" }}
         />
         <button onClick={handleAdd} style={{ ...styles.btnPrimary, width: "100%" }}>
-          ➕ Ajouter ce moment
+          <Ic n="plus" /> Ajouter ce moment
         </button>
       </div>
     </div>
@@ -1272,7 +1273,7 @@ function WidgetToggleRow({
       }}
     >
       <span style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1rem", color: "#fff" }}>
-        {emoji} {label}
+        <Ic n={emoji} /> {label}
       </span>
       <button
         onClick={() => onChange(!checked)}
@@ -1404,7 +1405,7 @@ function TabParametres() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "2rem", overflowY: "auto", paddingBottom: "2rem" }}>
       <h3 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.3rem", color: "#FFD600", margin: 0 }}>
-        ⚙️ Paramètres du Foyer
+        <Ic n="settings" /> Paramètres du Foyer
       </h3>
 
       {/* Mode kiosque verrouillé */}
@@ -1438,7 +1439,7 @@ function TabParametres() {
       {/* Nom du foyer */}
       <div style={cardStyle}>
         <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
-          🏠 Nom de la borne
+          <Ic n="home" /> Nom de la borne
         </h4>
         <input
           type="text"
@@ -1448,11 +1449,11 @@ function TabParametres() {
           placeholder="Nom du foyer"
         />
         <button onClick={handleSaveNom} style={styles.btnPrimary}>
-          💾 Enregistrer le nom
+          <Ic n="save" /> Enregistrer le nom
         </button>
         {msgNom && (
           <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, color: msgNom.startsWith("✅") ? "#81C784" : "#EF9A9A" }}>
-            {msgNom}
+            <MsgText text={msgNom} />
           </div>
         )}
       </div>
@@ -1460,7 +1461,7 @@ function TabParametres() {
       {/* Ville météo */}
       <div style={cardStyle}>
         <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
-          🌤️ Ville pour la météo
+          <Ic n="cloudsun" /> Ville pour la météo
         </h4>
         <div style={{ display: "flex", gap: "0.6rem", width: "100%" }}>
           <input
@@ -1477,7 +1478,7 @@ function TabParametres() {
             disabled={searchingVille}
             style={{ ...styles.btnPrimary, flex: "0 0 auto", width: "auto", paddingLeft: "1.4rem", paddingRight: "1.4rem" }}
           >
-            {searchingVille ? "⏳" : "🔍 Chercher"}
+            {searchingVille ? <Ic n="loader" /> : <><Ic n="search" /> Chercher</>}
           </button>
         </div>
 
@@ -1500,7 +1501,7 @@ function TabParametres() {
                   cursor: "pointer",
                 }}
               >
-                📍 {v.name}{v.admin1 ? `, ${v.admin1}` : ""} ({v.country})
+                <Ic n="mappin" /> {v.name}{v.admin1 ? `, ${v.admin1}` : ""} ({v.country})
               </button>
             ))}
           </div>
@@ -1512,7 +1513,7 @@ function TabParametres() {
 
         {msgVille && (
           <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, color: msgVille.startsWith("✅") ? "#81C784" : "#EF9A9A" }}>
-            {msgVille}
+            <MsgText text={msgVille} />
           </div>
         )}
       </div>
@@ -1520,32 +1521,32 @@ function TabParametres() {
       {/* Widgets de l'accueil */}
       <div style={cardStyle}>
         <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
-          🧩 Widgets de l'accueil
+          <Ic n="puzzle" /> Widgets de l'accueil
         </h4>
         <p style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.85rem", color: "oklch(0.60 0.02 240)", margin: 0 }}>
           Active ou désactive les widgets affichés sur l'écran d'accueil.
         </p>
 
         <WidgetToggleRow
-          emoji="🌤️"
+          emoji="cloudsun"
           label="Météo"
           checked={data.widgetMeteoActif}
           onChange={v => updateWidgets({ widgetMeteoActif: v })}
         />
         <WidgetToggleRow
-          emoji="🎂"
+          emoji="cake"
           label="Anniversaires"
           checked={data.widgetAnniversaireActif}
           onChange={v => updateWidgets({ widgetAnniversaireActif: v })}
         />
         <WidgetToggleRow
-          emoji="🕐"
+          emoji="clock"
           label="Ma journée (ligne du temps)"
           checked={data.widgetTimelineActif}
           onChange={v => updateWidgets({ widgetTimelineActif: v })}
         />
         <WidgetToggleRow
-          emoji="🗓️"
+          emoji="calendardays"
           label="Mon agenda (événements personnels)"
           checked={data.widgetAgendaActif}
           onChange={v => updateWidgets({ widgetAgendaActif: v })}
@@ -1558,7 +1559,7 @@ function TabParametres() {
       {/* Changement de PIN */}
       <div style={cardStyle}>
         <h4 style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, fontSize: "1.1rem", color: "#fff", margin: 0 }}>
-          🔐 Changer le code PIN
+          <Ic n="lock" /> Changer le code PIN
         </h4>
         <label style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "oklch(0.65 0.02 240)", marginBottom: "-0.5rem" }}>
           Code PIN actuel
@@ -1594,11 +1595,11 @@ function TabParametres() {
           style={styles.input}
         />
         <button onClick={handleSavePin} style={styles.btnPrimary}>
-          🔐 Changer le PIN
+          <Ic n="lock" /> Changer le PIN
         </button>
         {msgPin && (
           <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 700, color: msgPin.startsWith("✅") ? "#81C784" : "#EF9A9A" }}>
-            {msgPin}
+            <MsgText text={msgPin} />
           </div>
         )}
       </div>
@@ -1626,13 +1627,13 @@ export default function Admin() {
   }
 
   const TABS: { id: AdminTab; label: string; icon: string }[] = [
-    { id: "residents", label: "Résidents", icon: "👤" },
-    { id: "educateurs", label: "Éducateurs", icon: "👥" },
-    { id: "activites", label: "Activités", icon: "🎨" },
-    { id: "evenements", label: "Informations", icon: "📅" },
-    { id: "agenda", label: "Mon espace", icon: "🗓️" },
-    { id: "menus", label: "Menus", icon: "🍽️" },
-    { id: "parametres", label: "Paramètres", icon: "⚙️" },
+    { id: "residents", label: "Résidents", icon: "user" },
+    { id: "educateurs", label: "Éducateurs", icon: "users" },
+    { id: "activites", label: "Activités", icon: "palette" },
+    { id: "evenements", label: "Informations", icon: "calendar" },
+    { id: "agenda", label: "Mon espace", icon: "calendardays" },
+    { id: "menus", label: "Menus", icon: "utensils" },
+    { id: "parametres", label: "Paramètres", icon: "settings" },
   ];
 
   return (
@@ -1673,7 +1674,7 @@ export default function Admin() {
             cursor: "pointer",
           }}
         >
-          ← Accueil
+          <Ic n="arrowleft" /> Accueil
         </button>
 
         <span
@@ -1684,7 +1685,7 @@ export default function Admin() {
             color: "#FFD600",
           }}
         >
-          🔐 Administration
+          <Ic n="lock" /> Administration
         </span>
 
         {/* Onglets */}
@@ -1708,7 +1709,7 @@ export default function Admin() {
                 gap: "0.4rem",
               }}
             >
-              {tab.icon} {tab.label}
+              <Ic n={tab.icon} /> {tab.label}
             </button>
           ))}
         </div>

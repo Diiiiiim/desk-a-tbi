@@ -40,6 +40,7 @@ import Communication from "./pages/Communication";
 import Anniversaires from "./pages/Anniversaires";
 import Admin from "./pages/Admin";
 
+import Ic from "@/components/Ic";
 function FoyerRoutes() {
   return (
     <>
@@ -112,7 +113,7 @@ function FoyerGate({ slug }: { slug: string }) {
           fontSize: "1.4rem",
         }}
       >
-        ⏳ Chargement du foyer...
+        <Ic n="loader" /> Chargement du foyer...
       </div>
     );
   }

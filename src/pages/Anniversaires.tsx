@@ -8,6 +8,7 @@ import KiosqueHeader from "@/components/KiosqueHeader";
 import { useData } from "@/contexts/DataContext";
 import type { Resident } from "@/contexts/DataContext";
 
+import Ic from "@/components/Ic";
 interface BirthdayInfo {
   resident: Resident;
   age?: number;
@@ -91,7 +92,7 @@ export default function Anniversaires() {
     >
       <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-        <KiosqueHeader title="🎂 Anniversaires" showBack />
+        <KiosqueHeader title={<><Ic n="cake" /> Anniversaires</>} showBack />
 
         <main
           className="page-enter"
@@ -119,7 +120,7 @@ export default function Anniversaires() {
                   textAlign: "center",
                 }}
               >
-                🎉 Anniversaires Aujourd'hui!
+                <Ic n="party" /> Anniversaires Aujourd'hui!
               </h2>
               <div
                 style={{
@@ -174,7 +175,7 @@ export default function Anniversaires() {
                         color: "#FFD600",
                       }}
                     >
-                      {b.age} ans! 🎂
+                      {b.age} ans !
                     </div>
                   </div>
                 ))}
@@ -210,7 +211,7 @@ export default function Anniversaires() {
                   textAlign: "center",
                 }}
               >
-                📅 Prochains Anniversaires
+                <Ic n="calendar" /> Prochains Anniversaires
               </h2>
               <div
                 style={{

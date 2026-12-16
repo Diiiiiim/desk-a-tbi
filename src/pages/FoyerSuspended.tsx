@@ -1,6 +1,8 @@
+
 /**
  * FoyerSuspended — Affiché quand un foyer a été mis en pause par le Super Admin
  */
+import Ic from "@/components/Ic";
 interface FoyerSuspendedProps {
   nom: string | null;
 }
@@ -21,7 +23,7 @@ export default function FoyerSuspended({ nom }: FoyerSuspendedProps) {
         textAlign: "center",
       }}
     >
-      <div style={{ fontSize: "4rem" }}>⏸️</div>
+      <div style={{ fontSize: "4rem" }}><Ic n="pause" /></div>
       <h1
         style={{
           fontFamily: "'Baloo 2', sans-serif",

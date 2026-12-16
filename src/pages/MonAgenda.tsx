@@ -12,6 +12,7 @@ import PhotoCircle from "@/components/PhotoCircle";
 import { useData } from "@/contexts/DataContext";
 import type { AgendaEvenement } from "@/contexts/DataContext";
 
+import Ic from "@/components/Ic";
 function formatDateFR(dateStr: string): string {
   const d = new Date(dateStr + "T00:00:00");
   const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
@@ -72,11 +73,11 @@ function EventCard({ ev, onClick }: { ev: AgendaEvenement; onClick: () => void }
       )}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.1rem", color: "#4FC3F7" }}>
-          {ev.titre} {ev.lienUrl && <span style={{ fontSize: "1rem" }}>🔗</span>}
+          {ev.titre} {ev.lienUrl && <span style={{ fontSize: "1rem" }}><Ic n="link" /></span>}
         </div>
         {ev.dateDebut && (
           <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "0.9rem", color: "#fff", marginTop: "0.15rem" }}>
-            📅 {formatDateFR(ev.dateDebut)}
+            <Ic n="calendar" /> {formatDateFR(ev.dateDebut)}
             {ev.dateFin && ev.dateFin !== ev.dateDebut && <> → {formatDateFR(ev.dateFin)}</>}
           </div>
         )}
@@ -132,7 +133,7 @@ function LoisirCard({ ev, onClick }: { ev: AgendaEvenement; onClick: () => void 
       )}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "1.1rem", color: "#CE93D8" }}>
-          {ev.titre} {ev.lienUrl && <span style={{ fontSize: "1rem" }}>🔗</span>}
+          {ev.titre} {ev.lienUrl && <span style={{ fontSize: "1rem" }}><Ic n="link" /></span>}
         </div>
         {ev.description && (
           <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 500, fontSize: "0.88rem", color: "oklch(0.70 0.02 240)", marginTop: "0.15rem" }}>
@@ -202,7 +203,7 @@ function EventZoomModal({ ev, onClose }: { ev: AgendaEvenement; onClose: () => v
           }}
           title="Fermer"
         >
-          ✕
+          <Ic n="x" />
         </button>
 
         {ev.photoUrl ? (
@@ -242,7 +243,7 @@ function EventZoomModal({ ev, onClose }: { ev: AgendaEvenement; onClose: () => v
               width: "fit-content",
             }}
           >
-            📅 {formatDateFR(ev.dateDebut)}
+            <Ic n="calendar" /> {formatDateFR(ev.dateDebut)}
             {ev.dateFin && ev.dateFin !== ev.dateDebut && <> → {formatDateFR(ev.dateFin)}</>}
             {badge && <>{" · "}{badge}</>}
           </div>
@@ -286,7 +287,7 @@ function EventZoomModal({ ev, onClose }: { ev: AgendaEvenement; onClose: () => v
               boxShadow: `0 4px 14px ${accent}66`,
             }}
           >
-            {ev.lienLabel || "▶️ Voir / Écouter"}
+            {ev.lienLabel || <><Ic n="play" /> Voir / Écouter</>}
           </a>
         )}
 
@@ -332,7 +333,7 @@ export default function MonAgenda() {
       `}</style>
       <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-        <KiosqueHeader title="🗓️ Mon espace" showBack />
+        <KiosqueHeader title={<><Ic n="calendardays" /> Mon espace</>} showBack />
 
         <main
           className="page-enter"
@@ -418,7 +419,7 @@ export default function MonAgenda() {
                 padding: "2rem 0",
               }}
             >
-              👆 Choisissez votre prénom pour voir votre espace
+              <Ic n="pointer" /> Choisissez votre prénom pour voir votre espace
             </div>
           ) : (
             <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.8rem", overflow: "hidden" }}>
@@ -445,7 +446,7 @@ export default function MonAgenda() {
                   onPointerUp={e => { (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)"; }}
                   title="Choisir un autre résident"
                 >
-                  ← Changer de résident
+                  <Ic n="arrowleft" /> Changer de résident
                 </button>
                 <div
                   style={{
@@ -475,7 +476,7 @@ export default function MonAgenda() {
                       gap: "0.4rem",
                     }}
                   >
-                    📅 Événements
+                    <Ic n="calendar" /> Événements
                   </div>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.7rem", overflowY: "auto", paddingRight: "0.3rem" }}>
                     {evenements.length === 0 ? (
@@ -519,7 +520,7 @@ export default function MonAgenda() {
                       gap: "0.4rem",
                     }}
                   >
-                    🎵 Loisirs & Divertissement
+                    <Ic n="music" /> Loisirs & Divertissement
                   </div>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.7rem", overflowY: "auto", paddingRight: "0.3rem" }}>
                     {loisirs.length === 0 ? (

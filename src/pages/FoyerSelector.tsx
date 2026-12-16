@@ -1,9 +1,11 @@
+
 /**
  * FoyerSelector — Page racine ("/") sans slug
  * Ne liste plus les foyers pour des raisons de sécurité/confidentialité
  * (un foyer ne doit pas pouvoir voir ni accéder à l'écran d'un autre foyer).
  * Affiche simplement un écran neutre.
  */
+import Ic from "@/components/Ic";
 export default function FoyerSelector() {
   return (
     <div
@@ -20,7 +22,7 @@ export default function FoyerSelector() {
         textAlign: "center",
       }}
     >
-      <div style={{ fontSize: "3.5rem" }}>🏠</div>
+      <div style={{ fontSize: "3.5rem" }}><Ic n="home" /></div>
       <h1
         style={{
           fontFamily: "'Baloo 2', sans-serif",

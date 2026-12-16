@@ -8,6 +8,7 @@ import CommunicationBar from "@/components/CommunicationBar";
 import KiosqueHeader from "@/components/KiosqueHeader";
 import { useData, getActivitesDuJour } from "@/contexts/DataContext";
 
+import Ic from "@/components/Ic";
 export default function ActivitesChoix() {
   const [, navigate] = useLocation();
   const { data } = useData();
@@ -30,7 +31,7 @@ export default function ActivitesChoix() {
     >
       <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-        <KiosqueHeader title="🎨 Activités du jour" showBack />
+        <KiosqueHeader title={<><Ic n="palette" /> Activités du jour</>} showBack />
 
         <main
           className="page-enter"
@@ -68,12 +69,12 @@ export default function ActivitesChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(255, 214, 0, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(255, 214, 0, 0.15)"; }}
           >
-            <div style={{ fontSize: "5rem" }}>🌅</div>
+            <div style={{ fontSize: "5rem" }}><Ic n="sunrise" /></div>
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#FFD600" }}>
               Matin
             </div>
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>
-              🕙 10h – 12h
+              <Ic n="clock" /> 10h – 12h
             </div>
             <div
               style={{
@@ -116,12 +117,12 @@ export default function ActivitesChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(79, 195, 247, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(79, 195, 247, 0.15)"; }}
           >
-            <div style={{ fontSize: "5rem" }}>☀️</div>
+            <div style={{ fontSize: "5rem" }}><Ic n="sun" /></div>
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#4FC3F7" }}>
               Après-midi
             </div>
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: "1.2rem", color: "#fff" }}>
-              🕑 14h – 16h
+              <Ic n="clock" /> 14h – 16h
             </div>
             <div
               style={{

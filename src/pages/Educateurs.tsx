@@ -6,6 +6,7 @@ import CommunicationBar from "@/components/CommunicationBar";
 import KiosqueHeader from "@/components/KiosqueHeader";
 import PhotoCircle from "@/components/PhotoCircle";
 import { useData } from "@/contexts/DataContext";
+import Ic from "@/components/Ic";
 
 export default function Educateurs() {
   const { data } = useData();
@@ -25,7 +26,7 @@ export default function Educateurs() {
     >
       <div style={{ position: "absolute", inset: 0, background: "oklch(0.10 0.04 240 / 0.10)", zIndex: 0, pointerEvents: "none" }} />
       <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", height: "100%" }}>
-        <KiosqueHeader title="👥 Éducateurs du jour" showBack />
+        <KiosqueHeader title={<><Ic n="users" /> Éducateurs du jour</>} showBack />
 
         <main
           className="page-enter"

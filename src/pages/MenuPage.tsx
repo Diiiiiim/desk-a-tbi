@@ -8,6 +8,7 @@ import CommunicationBar from "@/components/CommunicationBar";
 import KiosqueHeader from "@/components/KiosqueHeader";
 import { useData } from "@/contexts/DataContext";
 
+import Ic from "@/components/Ic";
 interface MenuPageProps {
   type: "midi" | "soir";
 }
@@ -34,7 +35,7 @@ export default function MenuPage({ type }: MenuPageProps) {
   const isMidi = type === "midi";
   const [playingKey, setPlayingKey] = useState<string | null>(null);
 
-  const title = isMidi ? "🍽️ Menu du midi" : "🌙 Menu du soir";
+  const title = isMidi ? <><Ic n="utensils" /> Menu du midi</> : <><Ic n="moon" /> Menu du soir</>;
   const accentColor = isMidi ? "#2E7D32" : "#4A148C";
   const horaire = isMidi ? "12h00" : "19h00";
 
@@ -104,7 +105,7 @@ export default function MenuPage({ type }: MenuPageProps) {
               flexShrink: 0,
             }}
           >
-            🕛 Repas à {horaire}
+            <Ic n="clock" /> Repas à {horaire}
           </div>
 
           {/* Grille des catégories */}
@@ -202,7 +203,7 @@ export default function MenuPage({ type }: MenuPageProps) {
                       }}
                       title="Cliquez pour écouter"
                     >
-                      {isCatPlaying ? "🔊 Lecture..." : `🔉 ${descText}`}
+                      {isCatPlaying ? <><Ic n="volume2" /> Lecture...</> : <><Ic n="volume1" /> {descText}</>}
                     </div>
                   )}
                 </div>
@@ -233,7 +234,7 @@ export default function MenuPage({ type }: MenuPageProps) {
               }}
               title="Cliquez pour écouter"
             >
-              {playingKey === "global" ? "🔊 Lecture..." : `🔉 ${menu.description}`}
+              {playingKey === "global" ? <><Ic n="volume2" /> Lecture...</> : <><Ic n="volume1" /> {menu.description}</>}
             </div>
           )}
         </main>

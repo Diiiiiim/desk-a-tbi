@@ -16,24 +16,25 @@ import CommunicationBar from "@/components/CommunicationBar";
 import KiosqueHeader from "@/components/KiosqueHeader";
 import { useKiosk } from "@/contexts/KioskContext";
 
+import Ic from "@/components/Ic";
 const NAV_BUTTONS = [
   {
     label: "Activités du jour",
-    icon: "🎨",
+    icon: "palette",
     path: "/activites",
     color: "#1565C0",
     shadow: "#1565C055",
   },
   {
     label: "Menu du jour",
-    icon: "🍽️",
+    icon: "utensils",
     path: "/menu",
     color: "#2E7D32",
     shadow: "#2E7D3255",
   },
   {
     label: "Ma journée",
-    icon: "🕐",
+    icon: "clock",
     path: "/timeline",
     color: "#FF8F00",
     shadow: "#FF8F0055",
@@ -41,7 +42,7 @@ const NAV_BUTTONS = [
   },
   {
     label: "Éducateurs du jour",
-    icon: "👥",
+    icon: "users",
     path: "/educateurs",
     color: "#E65100",
     shadow: "#E6510055",
@@ -55,7 +56,7 @@ const NAV_BUTTONS = [
   },
   {
     label: "Communication",
-    icon: "💬",
+    icon: "message",
     path: "/communication",
     color: "#7B68EE",
     shadow: "#7B68EE55",
@@ -217,7 +218,7 @@ export default function Home() {
             background="linear-gradient(135deg, #0277BD 0%, #01579B 100%)"
             shadow="rgba(2, 119, 189, 0.5)"
           >
-            <div style={{ fontSize: "1.7rem" }}>🌤️</div>
+            <div style={{ fontSize: "1.7rem" }}><Ic n="cloudsun" /></div>
             <div style={{ fontSize: "0.85rem", marginTop: "0.25rem" }}>{weather.temp}</div>
             <div style={{ fontSize: "0.6rem", marginTop: "0.1rem", textAlign: "center", lineHeight: 1.1 }}>{weather.condition}</div>
           </WidgetPastille>
@@ -233,7 +234,7 @@ export default function Home() {
             }
             shadow={birthdays.today.length > 0 ? "rgba(255, 107, 157, 0.5)" : "rgba(255, 140, 0, 0.5)"}
           >
-            <div style={{ fontSize: "1.7rem" }}>🎂</div>
+            <div style={{ fontSize: "1.7rem" }}><Ic n="cake" /></div>
             {birthdays.today.length > 0 ? (
               <div style={{ fontSize: "0.85rem", marginTop: "0.2rem", fontWeight: 900 }}>{birthdays.today.length}</div>
             ) : birthdays.next ? (
@@ -248,7 +249,7 @@ export default function Home() {
             background="linear-gradient(135deg, #7B68EE 0%, #5B4FCF 100%)"
             shadow="rgba(123, 104, 238, 0.5)"
           >
-            <div style={{ fontSize: "1.7rem" }}>🗓️</div>
+            <div style={{ fontSize: "1.7rem" }}><Ic n="calendardays" /></div>
             <div style={{ fontSize: "0.75rem", marginTop: "0.25rem", textAlign: "center" }}>Mon espace</div>
           </WidgetPastille>
         )}
@@ -305,7 +306,7 @@ export default function Home() {
                 textShadow: "0 2px 12px oklch(0 0 0 / 0.5)",
               }}
             >
-              Bonjour ! 👋
+              Bonjour !
             </h1>
 
           </div>
@@ -352,7 +353,7 @@ export default function Home() {
                   (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
                 }}
               >
-                <span style={{ fontSize: "2.5rem" }}>{btn.icon}</span>
+                <span style={{ fontSize: "2.5rem" }}><Ic n={btn.icon} /></span>
                 {btn.label}
               </button>
             ))}
@@ -390,7 +391,7 @@ export default function Home() {
               (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
             }}
           >
-            🔧 Administration
+            <Ic n="wrench" /> Administration
           </button>
         </div>}
 
