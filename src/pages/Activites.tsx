@@ -367,7 +367,7 @@ function ActiviteBloc({
                         style={{
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 700,
-                          fontSize: "0.75rem",
+                          fontSize: "0.9rem",
                           color: "oklch(0.65 0.02 240)",
                           textTransform: "uppercase",
                           letterSpacing: "0.05em",
@@ -376,13 +376,13 @@ function ActiviteBloc({
                       >
                         Participants
                       </div>
-                      <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                      <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
                         {residents.map(r => (
                           <PhotoCircle
                             key={r.id}
                             photo={r.photo}
                             prenom={r.prenom}
-                            size={48}
+                            size={80}
                             borderColor="#FFD600"
                           />
                         ))}
@@ -397,7 +397,7 @@ function ActiviteBloc({
                         style={{
                           fontFamily: "'Baloo 2', sans-serif",
                           fontWeight: 700,
-                          fontSize: "0.75rem",
+                          fontSize: "0.9rem",
                           color: "oklch(0.65 0.02 240)",
                           textTransform: "uppercase",
                           letterSpacing: "0.05em",
@@ -406,13 +406,13 @@ function ActiviteBloc({
                       >
                         Éducateurs
                       </div>
-                      <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+                      <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
                         {educateurs.map(e => (
                           <PhotoCircle
                             key={e.id}
                             photo={e.photo}
                             prenom={e.prenom}
-                            size={48}
+                            size={80}
                             borderColor="#E65100"
                           />
                         ))}

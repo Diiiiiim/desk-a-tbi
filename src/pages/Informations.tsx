@@ -415,15 +415,15 @@ export default function Informations() {
                         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                           {residents.map(r => (
                             <div key={r.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.2rem" }}>
-                              <PhotoCircle photo={r.photo} prenom={r.prenom} size={52} borderColor="#FFD600" />
+                              <PhotoCircle photo={r.photo} prenom={r.prenom} size={84} borderColor="#FFD600" />
                               <span
                                 style={{
                                   fontFamily: "'Baloo 2', sans-serif",
                                   fontWeight: 600,
-                                  fontSize: "0.75rem",
+                                  fontSize: "0.9rem",
                                   color: "#fff",
                                   textAlign: "center",
-                                  maxWidth: 52,
+                                  maxWidth: 84,
                                   overflow: "hidden",
                                   textOverflow: "ellipsis",
                                   whiteSpace: "nowrap",
@@ -456,15 +456,15 @@ export default function Informations() {
                         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
                           {educateurs.map(e => (
                             <div key={e.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.2rem" }}>
-                              <PhotoCircle photo={e.photo} prenom={e.prenom} size={52} borderColor="#E65100" />
+                              <PhotoCircle photo={e.photo} prenom={e.prenom} size={84} borderColor="#E65100" />
                               <span
                                 style={{
                                   fontFamily: "'Baloo 2', sans-serif",
                                   fontWeight: 600,
-                                  fontSize: "0.75rem",
+                                  fontSize: "0.9rem",
                                   color: "#fff",
                                   textAlign: "center",
-                                  maxWidth: 52,
+                                  maxWidth: 84,
                                   overflow: "hidden",
                                   textOverflow: "ellipsis",
                                   whiteSpace: "nowrap",
