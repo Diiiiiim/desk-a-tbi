@@ -201,6 +201,7 @@ export default function Home() {
 
       {/* Colonne de widgets — alignés verticalement à droite */}
       <div
+        className="home-widgets"
         style={{
           position: "absolute",
           top: "5.5rem",
@@ -269,7 +270,7 @@ export default function Home() {
 
         {/* Zone principale */}
         <main
-          className="page-enter"
+          className="page-enter home-main"
           style={{
             flex: 1,
             display: "flex",
@@ -313,6 +314,7 @@ export default function Home() {
 
           {/* Grille de boutons — 3 colonnes x 2 lignes */}
           <div
+            className="home-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(3, 1fr)",
@@ -353,7 +355,7 @@ export default function Home() {
                   (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
                 }}
               >
-                <span style={{ fontSize: "2.5rem" }}><Ic n={btn.icon} /></span>
+                <span className="home-btn-icon" style={{ fontSize: "2.5rem" }}><Ic n={btn.icon} /></span>
                 {btn.label}
               </button>
             ))}

@@ -242,3 +242,12 @@ html.kiosk-mode textarea {
 .rounded-full::after {
   corner-shape: round;
 }
+
+/* Accueil sur tablette (écran tactile < 1400 px) : tuiles plus compactes, widgets réduits sans recouvrir la grille */
+@media (pointer: coarse) and (max-width: 1400px) {
+  .home-main { padding-right: 6.5rem !important; padding-left: 2rem !important; gap: 1rem !important; }
+  .home-grid { max-width: 960px !important; grid-template-rows: repeat(2, minmax(0, 170px)) !important; gap: 0.8rem !important; }
+  .home-grid .kiosque-btn { padding: 0.8rem !important; gap: 0.3rem !important; font-size: clamp(1rem, 1.8vw, 1.3rem) !important; }
+  .home-btn-icon { font-size: 2rem !important; }
+  .home-widgets { transform: scale(0.7); transform-origin: top right; right: 0.6rem !important; top: 4.8rem !important; }
+}
