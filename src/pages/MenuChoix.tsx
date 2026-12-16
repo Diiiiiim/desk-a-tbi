@@ -64,7 +64,7 @@ export default function MenuChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(46, 125, 50, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(46, 125, 50, 0.15)"; }}
           >
-            <ClockDial icon="utensils" from={12} to={13} color="#81C784" />
+            <ClockDial picto="meal" from={12} to={13} color="#43A047" />
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#81C784" }}>
               Midi
             </div>
@@ -98,7 +98,7 @@ export default function MenuChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(74, 20, 140, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(74, 20, 140, 0.15)"; }}
           >
-            <ClockDial icon="utensils" from={18} to={19} color="#CE93D8" />
+            <ClockDial picto="meal" from={18} to={19} color="#8E24AA" />
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#CE93D8" }}>
               Soir
             </div>
