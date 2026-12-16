@@ -27,7 +27,7 @@ export default function ClockDial({ picto, from, to, color, size = 220 }: ClockD
   const arc = `A ${R} ${R} 0 ${large} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
 
   return (
-    <svg viewBox="-80 -80 160 160" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
+    <svg viewBox="-100 -100 200 200" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
       <circle r="76" fill="#FFFFFF" stroke={INK} strokeWidth="4" />
       <path d={`M 0 0 L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} ${arc} Z`} fill={color} fillOpacity="0.35" />
       <path d={`M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} ${arc}`} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round" />
@@ -39,6 +39,20 @@ export default function ClockDial({ picto, from, to, color, size = 220 }: ClockD
           return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
         })}
       </g>
+      {[from, to].map((h, i) => {
+        const p = polar(h, 86);
+        return (
+          <g key={i}>
+            <circle cx={p.x} cy={p.y} r="13" fill={color} stroke={INK} strokeWidth="2.5" />
+            <text
+              x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central"
+              fontFamily="'Baloo 2', sans-serif" fontWeight="800" fontSize="15" fill={INK}
+            >
+              {h}
+            </text>
+          </g>
+        );
+      })}
       <circle r="40" fill="#FFFFFF" stroke={INK} strokeWidth="3" />
       {picto === "group" ? (
         <g fill={INK}>
