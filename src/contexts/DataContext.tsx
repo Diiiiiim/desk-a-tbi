@@ -388,7 +388,7 @@ export function DataProvider({ foyerId, children }: { foyerId: string; children:
 
   // ── Activités ──────────────────────────────────────────────────────────────
   const addActivite = useCallback(async (activite: Omit<Activite, 'id'>) => {
-    await supabase.from('activites').insert({
+    const { data: ins, error } = await supabase.from('activites').insert({
       foyer_id: foyerId, nom: activite.nom, horaire: activite.horaire,
       pictogramme_url: activite.pictogramme, resident_ids: activite.residentIds,
       educateur_ids: activite.educateurIds,
@@ -396,7 +396,9 @@ export function DataProvider({ foyerId, children }: { foyerId: string; children:
       jours_semaine: activite.joursSemaine,
       actif: activite.actif,
       date_activite: activite.typeRecurrence === 'ponctuelle' ? (activite.dateActivite || today) : null,
-    });
+    }).select().single();
+    if (error) { console.error(error); alert("Enregistrement impossible : " + error.message); return; }
+    if (ins) setAppData(prev => prev.activites.some(x => x.id === ins.id) ? prev : { ...prev, activites: [...prev.activites, dbToActivite(ins)] });
   }, [foyerId]);
 
   const updateActivite = useCallback(async (id: string, updates: Partial<Activite>) => {
@@ -410,7 +412,9 @@ export function DataProvider({ foyerId, children }: { foyerId: string; children:
     if (updates.joursSemaine !== undefined) dbUpdates.jours_semaine = updates.joursSemaine;
     if (updates.actif !== undefined) dbUpdates.actif = updates.actif;
     if (updates.dateActivite !== undefined) dbUpdates.date_activite = updates.dateActivite;
-    await supabase.from('activites').update(dbUpdates).eq('id', id);
+    const { error } = await supabase.from('activites').update(dbUpdates).eq('id', id);
+    if (error) { console.error(error); alert("Modification impossible : " + error.message); return; }
+    setAppData(prev => ({ ...prev, activites: prev.activites.map(x => x.id === id ? { ...x, ...updates } : x) }));
   }, [foyerId]);
 
   const removeActivite = useCallback(async (id: string) => {
@@ -435,7 +439,9 @@ export function DataProvider({ foyerId, children }: { foyerId: string; children:
     if (updates.photo !== undefined) dbUpdates.photo_url = updates.photo;
     if (updates.residentIds !== undefined) dbUpdates.resident_ids = updates.residentIds;
     if (updates.educateurIds !== undefined) dbUpdates.educateur_ids = updates.educateurIds;
-    await supabase.from('evenements').update(dbUpdates).eq('id', id);
+    const { error } = await supabase.from('evenements').update(dbUpdates).eq('id', id);
+    if (error) { console.error(error); alert("Modification impossible : " + error.message); return; }
+    setAppData(prev => ({ ...prev, evenements: prev.evenements.map(x => x.id === id ? { ...x, ...updates } : x) }));
   }, [foyerId]);
 
   const removeEvenement = useCallback(async (id: string) => {
