@@ -50,13 +50,14 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
       <div
         className="kiosque-card"
         style={{
-          maxWidth: "90vw",
+          width: "min(1500px, 94vw)",
           maxHeight: "90vh",
-          width: "auto",
           padding: "2rem",
           display: "flex",
-          flexDirection: "column",
-          gap: "1.5rem",
+          flexDirection: "row",
+          flexWrap: "wrap",
+          alignItems: "flex-start",
+          gap: "2rem",
           borderLeft: `8px solid ${EVENT_COLOR}`,
           position: "relative",
           overflowY: "auto",
@@ -106,14 +107,18 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
             src={evenement.photo}
             alt={evenement.titre}
             style={{
+              flex: "1 1 420px",
+              minWidth: 0,
               width: "100%",
-              maxHeight: "40vh",
+              maxWidth: "100%",
+              maxHeight: "74vh",
               objectFit: "cover",
               borderRadius: "1rem",
             }}
           />
         )}
 
+        <div style={{ flex: "1 1 420px", minWidth: 0, display: "flex", flexDirection: "column", gap: "1.5rem" }}>
         {/* Titre */}
         <h2
           style={{
@@ -220,6 +225,8 @@ function EvenementZoomModal({ evenement, onClose }: EvenementZoomModalProps) {
             </div>
           </div>
         )}
+
+        </div>
 
         {/* Styles d'animation */}
         <style>{`
