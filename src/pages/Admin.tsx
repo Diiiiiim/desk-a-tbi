@@ -215,7 +215,7 @@ const JOURS_SEMAINE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samed
 function TabActivites() {
   const { data, addActivite, updateActivite, removeActivite } = useData();
   const [nom, setNom] = useState("");
-  const [horaire, setHoraire] = useState<"matin" | "apres-midi">("matin");
+  const [horaire, setHoraire] = useState<"matin" | "apres-midi" | "journee">("matin");
   const [pictogramme, setPictogramme] = useState("");
   const [residentIds, setResidentIds] = useState<string[]>([]);
   const [educateurIds, setEducateurIds] = useState<string[]>([]);
@@ -301,14 +301,14 @@ function TabActivites() {
         <h3 style={styles.formTitle}>{editId ? "Modifier activité" : "Ajouter activité"}</h3>
         <input style={styles.input} placeholder="Nom de l'activité" value={nom} onChange={e => setNom(e.target.value)} />
 
-        <div style={{ display: "flex", gap: "0.5rem" }}>
-          {(["matin", "apres-midi"] as const).map(h => (
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          {(["matin", "apres-midi", "journee"] as const).map(h => (
             <button
               key={h}
-              style={{ ...styles.btnSecondary, flex: 1, background: horaire === h ? "#1565C0" : "oklch(0.22 0.04 240)", border: `2px solid ${horaire === h ? "#1565C0" : "oklch(0.35 0.04 240)"}` }}
+              style={{ ...styles.btnSecondary, flex: h === "journee" ? "1 1 100%" : 1, background: horaire === h ? "#1565C0" : "oklch(0.22 0.04 240)", border: `2px solid ${horaire === h ? "#1565C0" : "oklch(0.35 0.04 240)"}` }}
               onClick={() => setHoraire(h)}
             >
-              {h === "matin" ? <><Ic n="clock" /> 10h–12h</> : <><Ic n="clock" /> 14h–16h</>}
+              {h === "matin" ? <><Ic n="clock" /> 10h–12h</> : h === "apres-midi" ? <><Ic n="clock" /> 14h–16h</> : <><Ic n="sun" /> Toute la journée</>}
             </button>
           ))}
         </div>
@@ -402,7 +402,7 @@ function TabActivites() {
                 {a.nom} {!a.actif && <span style={{ fontSize: "0.75rem", color: "#FFB74D" }}>(désactivée)</span>}
               </div>
               <div style={{ fontSize: "0.9rem", color: "oklch(0.65 0.02 240)" }}>
-                {a.horaire === "matin" ? <><Ic n="clock" /> 10h–12h</> : <><Ic n="clock" /> 14h–16h</>} ·{" "}
+                {a.horaire === "matin" ? <><Ic n="clock" /> 10h–12h</> : a.horaire === "apres-midi" ? <><Ic n="clock" /> 14h–16h</> : <><Ic n="sun" /> Toute la journée</>} ·{" "}
                 {a.typeRecurrence === "recurrente"
                   ? <><Ic n="repeat" /> {a.joursSemaine.map(j => j.slice(0, 3)).join(", ")}</>
                   : <><Ic n="calendar" /> {a.dateActivite}</>}

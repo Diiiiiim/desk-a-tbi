@@ -237,7 +237,7 @@ function ActiviteBloc({
   const { data } = useData();
   const [selectedActiviteId, setSelectedActiviteId] = useState<string | null>(null);
 
-  const activites = getActivitesDuJour(data.activites).filter(a => a.horaire === horaire);
+  const activites = getActivitesDuJour(data.activites).filter(a => a.horaire === horaire || a.horaire === "journee");
 
   const selectedActivite = activites.find(a => a.id === selectedActiviteId);
 

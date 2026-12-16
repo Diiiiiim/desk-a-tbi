@@ -15,8 +15,8 @@ export default function ActivitesChoix() {
   const { data } = useData();
 
   const activitesDuJour = getActivitesDuJour(data.activites);
-  const nbMatin = activitesDuJour.filter(a => a.horaire === "matin").length;
-  const nbApresMidi = activitesDuJour.filter(a => a.horaire === "apres-midi").length;
+  const nbMatin = activitesDuJour.filter(a => a.horaire === "matin" || a.horaire === "journee").length;
+  const nbApresMidi = activitesDuJour.filter(a => a.horaire === "apres-midi" || a.horaire === "journee").length;
 
   return (
     <div

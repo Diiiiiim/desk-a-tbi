@@ -28,7 +28,7 @@ export type JourSemaine = 'lundi' | 'mardi' | 'mercredi' | 'jeudi' | 'vendredi' 
 export interface Activite {
   id: string;
   nom: string;
-  horaire: 'matin' | 'apres-midi';
+  horaire: 'matin' | 'apres-midi' | 'journee';
   pictogramme: string;
   residentIds: string[];
   educateurIds: string[];
