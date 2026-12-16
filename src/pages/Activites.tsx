@@ -291,7 +291,7 @@ function ActiviteBloc({
             style={{
               flex: 1,
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
               gridAutoRows: "max-content",
               alignContent: "start",
               gap: "1rem",
@@ -316,7 +316,8 @@ function ActiviteBloc({
                     flexDirection: "column",
                     gap: "0.75rem",
                     minHeight: "min-content",
-                    alignSelf: "start",
+                    alignSelf: "stretch",
+                    minWidth: 0,
                     cursor: "pointer",
                     transition: "all 0.2s ease",
                     transform: "scale(1)",
@@ -379,7 +380,7 @@ function ActiviteBloc({
                       >
                         Participants
                       </div>
-                      <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 80px)", gap: "0.7rem", justifyContent: "start" }}>
                         {residents.map(r => (
                           <PhotoCircle
                             key={r.id}
@@ -409,7 +410,7 @@ function ActiviteBloc({
                       >
                         Éducateurs
                       </div>
-                      <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 80px)", gap: "0.7rem", justifyContent: "start" }}>
                         {educateurs.map(e => (
                           <PhotoCircle
                             key={e.id}
