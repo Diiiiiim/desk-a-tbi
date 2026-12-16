@@ -5,7 +5,7 @@
 import {
   ArrowLeft, ArrowRight, Cake, Calendar, CalendarDays, Camera, Check, Circle, Clock, Cloud,
   CloudFog, CloudLightning, CloudRain, CloudSun, Copy, Delete, Droplets, Eye, EyeOff, GraduationCap,
-  Hand, House, Image as ImageIcon, KeyRound, Link2, Loader, Lock, MapPin, MessageCircle, Moon, Music,
+  Hand, House, Info, Image as ImageIcon, KeyRound, Link2, Loader, Lock, MapPin, MessageCircle, Moon, Music,
   PartyPopper, Palette, Pause, Pencil, Pin, Play, Plus, Pointer, Puzzle, RefreshCw, Repeat, Save,
   School, Search, Settings, Snowflake, Sparkles, Sun, Sunrise, Thermometer, Trash2, TriangleAlert,
   User, Users, UtensilsCrossed, Volume1, Volume2, Wind, Wrench, X,
@@ -24,7 +24,7 @@ export const ICONS: Record<string, LucideIcon> = {
   volume2: Volume2, volume1: Volume1, cloud: Cloud, cloudfog: CloudFog, cloudrain: CloudRain,
   snowflake: Snowflake, cloudlightning: CloudLightning, thermometer: Thermometer, wind: Wind,
   droplets: Droplets, pointer: Pointer, eyeoff: EyeOff, eye: Eye, arrowleft: ArrowLeft,
-  arrowright: ArrowRight,
+  arrowright: ArrowRight, info: Info,
 };
 
 interface IcProps {

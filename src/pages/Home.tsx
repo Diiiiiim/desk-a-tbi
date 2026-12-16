@@ -49,7 +49,7 @@ const NAV_BUTTONS = [
   },
   {
     label: "Informations",
-    icon: "ℹ️",
+    icon: "info",
     path: "/informations",
     color: "#9C27B0",
     shadow: "#9C27B055",
