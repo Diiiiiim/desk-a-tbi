@@ -98,7 +98,7 @@ export default function MenuChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(74, 20, 140, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(74, 20, 140, 0.15)"; }}
           >
-            <ClockDial icon="moon" from={18} to={19} color="#CE93D8" />
+            <ClockDial icon="utensils" from={18} to={19} color="#CE93D8" />
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#CE93D8" }}>
               Soir
             </div>

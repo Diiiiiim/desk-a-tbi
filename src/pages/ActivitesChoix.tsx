@@ -70,7 +70,7 @@ export default function ActivitesChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(255, 214, 0, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(255, 214, 0, 0.15)"; }}
           >
-            <ClockDial icon="sunrise" from={10} to={12} color="#FFD600" />
+            <ClockDial icon="palette" from={10} to={12} color="#FFD600" />
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#FFD600" }}>
               Matin
             </div>
@@ -118,7 +118,7 @@ export default function ActivitesChoix() {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 12px 32px rgba(79, 195, 247, 0.35)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 8px 24px rgba(79, 195, 247, 0.15)"; }}
           >
-            <ClockDial icon="sun" from={14} to={16} color="#4FC3F7" />
+            <ClockDial icon="palette" from={14} to={16} color="#4FC3F7" />
             <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: "2rem", color: "#4FC3F7" }}>
               Après-midi
             </div>
