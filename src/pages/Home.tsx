@@ -283,8 +283,9 @@ export default function Home() {
           }}
         >
           {/* Titre de bienvenue */}
-          <div style={{ textAlign: "center", marginBottom: "0.5rem" }}>
+          <div className="home-welcome" style={{ textAlign: "center", marginBottom: "0.5rem" }}>
             <div
+              className="home-date"
               style={{
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 800,
@@ -298,6 +299,7 @@ export default function Home() {
               {new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
             </div>
             <h1
+              className="home-hello"
               style={{
                 fontFamily: "'Baloo 2', sans-serif",
                 fontWeight: 800,

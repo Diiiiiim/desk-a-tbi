@@ -251,3 +251,16 @@ html.kiosk-mode textarea {
   .home-btn-icon { font-size: 2rem !important; }
   .home-widgets { transform: scale(0.7); transform-origin: top right; right: 0.6rem !important; top: 4.8rem !important; }
 }
+
+/* Accueil sur écran de faible hauteur ou de largeur moyenne (ex. grand écran en 1366x768 ou mise à l'échelle Windows) :
+   tout tient dans la hauteur, les widgets ne recouvrent plus les tuiles */
+@media (max-height: 860px), (max-width: 1500px) {
+  .home-main { padding-right: 7rem !important; padding-left: 2rem !important; padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; gap: 0.6rem !important; }
+  .home-welcome { margin-bottom: 0 !important; }
+  .home-date { font-size: clamp(1.4rem, 4.2vh, 2.2rem) !important; margin-bottom: 0 !important; line-height: 1.1 !important; }
+  .home-hello { font-size: clamp(1.4rem, 4.2vh, 2.2rem) !important; line-height: 1.1 !important; }
+  .home-grid { grid-template-rows: repeat(2, minmax(0, 22vh)) !important; gap: 0.8rem !important; }
+  .home-grid .kiosque-btn { padding: 0.6rem !important; gap: 0.25rem !important; }
+  .home-btn-icon { font-size: clamp(1.8rem, 4.5vh, 2.5rem) !important; }
+  .home-widgets { transform: scale(0.7); transform-origin: top right; right: 0.6rem !important; top: 4.8rem !important; }
+}
