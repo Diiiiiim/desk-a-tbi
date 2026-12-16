@@ -12,6 +12,7 @@ import { useData, getActivitesDuJour } from "@/contexts/DataContext";
 import type { Activite } from "@/contexts/DataContext";
 
 import Ic from "@/components/Ic";
+import ClockDial from "@/components/ClockDial";
 interface ActiviteZoomModalProps {
   activite: Activite;
   color: string;
@@ -443,8 +444,8 @@ interface ActivitesProps {
 
 export default function Activites({ horaire }: ActivitesProps) {
   const label = horaire === "matin"
-    ? <><Ic n="sunrise" /> Activités du matin</>
-    : <><Ic n="sun" /> Activités de l'après-midi</>;
+    ? <span style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}><ClockDial picto="group" from={10} to={12} color="#FFB300" size={46} />Activités du matin</span>
+    : <span style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}><ClockDial picto="group" from={14} to={16} color="#29B6F6" size={46} />Activités de l'après-midi</span>;
   const color = horaire === "matin" ? "#FFD600" : "#4FC3F7";
   const creneauLabel = horaire === "matin" ? "10h – 12h" : "14h – 16h";
 

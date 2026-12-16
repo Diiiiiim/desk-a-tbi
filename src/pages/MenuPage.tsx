@@ -9,6 +9,7 @@ import KiosqueHeader from "@/components/KiosqueHeader";
 import { useData } from "@/contexts/DataContext";
 
 import Ic from "@/components/Ic";
+import ClockDial from "@/components/ClockDial";
 interface MenuPageProps {
   type: "midi" | "soir";
 }
@@ -35,7 +36,9 @@ export default function MenuPage({ type }: MenuPageProps) {
   const isMidi = type === "midi";
   const [playingKey, setPlayingKey] = useState<string | null>(null);
 
-  const title = isMidi ? <><Ic n="utensils" /> Menu du midi</> : <><Ic n="moon" /> Menu du soir</>;
+  const title = isMidi
+    ? <span style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}><ClockDial picto="meal" from={12} to={13} color="#43A047" size={46} />Menu du midi</span>
+    : <span style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem" }}><ClockDial picto="meal" from={18} to={19} color="#8E24AA" size={46} />Menu du soir</span>;
   const accentColor = isMidi ? "#2E7D32" : "#4A148C";
   const horaire = isMidi ? "12h – 13h" : "18h – 19h";
 
